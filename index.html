@@ -1,353 +1,406 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beauty Center 3D</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&family=El+Messiri:wght@500;600&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@300;500&family=El+Messiri:wght@600&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070707;--panel:#121110;--gold:#c9a45c;--light:#f1ddA6;--text:#eee9df;--muted:#a8a196;--line:rgba(201,164,92,.28);--head:'Cormorant Garamond',serif;--body:'Jost',sans-serif}
+:root{--gold:#c9a45c;--light:#f1dda6;--line:#c9a45c47;--head:'Cormorant Garamond',serif;--body:'Jost',sans-serif}
 [dir=rtl]{--head:'El Messiri',serif;--body:'Tajawal',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--bg);color:var(--text);font:300 1.05rem/1.8 var(--body);overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#070707;color:#eee9df;font:300 1.05rem/1.8 var(--body);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--light);outline-offset:3px}
-h1,h2,h3,.brand{font-family:var(--head);font-weight:600;line-height:1.2}
-h1{font-size:clamp(2.6rem,6vw,5rem);margin-bottom:20px}
-h2{font-size:clamp(2.1rem,4vw,3.2rem);margin-bottom:24px}
-h3{font-size:1.55rem;color:var(--light)}
-p{color:var(--muted);max-width:60ch}
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(14px + env(safe-area-inset-top)) 5vw 14px;background:rgba(7,7,7,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-size:1.35rem;color:var(--light)}
-.mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;overflow:hidden;font-size:1rem}
-.mark img{width:100%;height:100%;object-fit:cover}
-nav{display:flex;gap:26px}
-nav a:hover,footer a:hover{color:var(--light)}
-.tools{display:flex;gap:10px}
-.chip{min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:30px}
+h1,h2,h3,.brand{font-family:var(--head);line-height:1.3;color:var(--light)}
+h1{font-size:clamp(2.5rem,6vw,4.6rem)}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:24px}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:#070707e6;border-bottom:1px solid var(--line)}
+.brand{font-size:1.2rem}
+nav{display:flex;gap:24px}
 #menu{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--gold);border-radius:40px;transition:.3s}
-.btn:hover{background:rgba(201,164,92,.14);transform:translateY(-2px)}
-.btn.solid{background:linear-gradient(120deg,#9c7a38,var(--light),var(--gold));color:#15100a;font-weight:500}
-.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-#home{min-height:100svh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:90px 5vw 40px;background:radial-gradient(ellipse at 72% 45%,#2a2012,transparent 55%),var(--bg)}
-[dir=rtl] #home{background:radial-gradient(ellipse at 28% 45%,#2a2012,transparent 55%),var(--bg)}
-.stage{position:relative;height:min(78vh,700px)}
-#scene{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-#fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:600 4rem var(--head);color:var(--gold)}
-section:not(#home){padding:100px 5vw;max-width:1300px;margin:auto}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
-.frame{background:linear-gradient(145deg,#2b2214,#0d0c0b);border:1px solid var(--line);overflow:hidden}
-.frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s,filter .8s;filter:saturate(.75)}
-.arch{aspect-ratio:4/5;border-radius:300px 300px 6px 6px;box-shadow:0 40px 80px #000}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.card{display:flex;flex-direction:column;gap:12px;padding:34px 28px;background:linear-gradient(160deg,#181511,var(--panel) 60%);border:1px solid var(--line);transition:.4s}
-.card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 22px 45px #000}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;color:var(--gold)}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
-.gallery button{padding:0}
-.gallery button:nth-child(6n+1),.gallery button:nth-child(6n+4){grid-column:span 2}
-.gallery button:hover img{transform:scale(1.07);filter:none}
-dialog{margin:auto;max-width:92vw;border:1px solid var(--gold);background:#000}
-dialog img{display:block;max-width:100%;max-height:82vh}
-dialog::backdrop{background:rgba(0,0,0,.9)}
-dialog button{display:block;width:100%;min-height:48px;color:var(--light)}
-#slider{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-#slider figure{flex:0 0 min(460px,100%);scroll-snap-align:start;padding:36px;border:1px solid var(--line);background:var(--panel)}
-blockquote{font:500 1.45rem/1.6 var(--head);margin-bottom:18px}
-figcaption{color:var(--gold)}
-.arrows{display:flex;gap:10px;margin-top:20px}
-.box{border:1px solid var(--gold);padding:40px;background:radial-gradient(circle at top,#221a0f,var(--panel))}
-.info{display:grid;gap:14px}
-.social{display:flex;flex-wrap:wrap;gap:20px;color:var(--gold)}
-footer{border-top:1px solid var(--line);padding:50px 5vw calc(30px + env(safe-area-inset-bottom));display:grid;gap:22px;justify-items:center;text-align:center}
-footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-@media(max-width:900px){
-#menu{display:block}
-nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;background:#0b0a09;border-bottom:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--gold);border-radius:40px;transition:.3s}
+.btn:hover{transform:translateY(-2px)}
+.solid{background:linear-gradient(120deg,#9c7a38,var(--light),var(--gold));color:#15100a;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+section{padding:90px 6vw;max-width:1300px;margin:auto}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center}
+#home{min-height:100svh}
+#hero{width:100%;height:min(65vh,600px);touch-action:pan-y;background:radial-gradient(circle,#2a2012,transparent 65%)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{padding:28px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1611,#100f0e);transition:.4s}
+.card:hover{border-color:var(--gold);transform:translateY(-5px)}
+img{max-width:100%;display:block}
+.arch{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);border-radius:300px 300px 6px 6px}
+#grid button{overflow:hidden;border:1px solid var(--line);aspect-ratio:10/7}
+#grid img{width:100%;height:100%;object-fit:cover;transition:.7s}
+#grid button:hover img{transform:scale(1.07)}
+footer{text-align:center;padding:40px 6vw;border-top:1px solid var(--line)}
+footer .row{justify-content:center}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:#070707;color:#eee9df}
+.viewer{height:100%;display:flex;flex-direction:column}
+.viewer .row{margin:0;padding:10px;justify-content:center;gap:8px}
+#stage{position:relative;flex:1;overflow:hidden;touch-action:none}
+#stage canvas,#stage img,#stage video{position:absolute;inset:0;width:100%;height:100%}
+#stage img{object-fit:cover}
+#stage video{object-fit:contain}
+#caption{position:absolute;bottom:20px;width:100%;text-align:center;font:600 1.6rem var(--head);text-shadow:0 2px 10px #000;pointer-events:none}
+#enter{position:absolute;bottom:70px;left:50%;translate:-50%;z-index:2}
+[hidden]{display:none!important}
+@media(max-width:850px){
+#menu{display:inline-flex}
+nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;padding:16px 6vw;background:#0b0a09}
 nav.open{display:flex}
-nav a{padding:14px 5vw}
-#home,.split{grid-template-columns:minmax(0,1fr)}
-#home{text-align:center}
-#home p{margin:auto}
-#home .actions{justify-content:center}
-.stage{height:50svh;min-height:320px}
-section:not(#home){padding:70px 6vw}
-.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
-.brand{font-size:1.05rem}
+.brand{font-size:1rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <a class="brand" href="#home"><span class="mark" id="mark"></span><span data-c="name"></span></a>
+  <a class="brand" href="#home" data-c="name"></a>
   <nav id="nav"></nav>
-  <div class="tools">
-    <button class="chip" id="lang"></button>
-    <button class="chip" id="menu" aria-expanded="false" aria-controls="nav">☰</button>
-  </div>
+  <div><button class="btn" id="lang"></button> <button class="btn" id="menu">☰</button></div>
 </header>
 <main>
-  <section id="home">
+  <section id="home" class="split">
     <div>
       <h1 data-c="headline"></h1>
       <p data-c="intro"></p>
-      <div class="actions">
-        <a class="btn solid wa" data-t="book" target="_blank" rel="noopener"></a>
-        <a class="btn" href="#services" data-t="explore"></a>
+      <div class="row">
+        <button class="btn solid" data-t="tour" data-open="walk"></button>
+        <a class="btn wa" data-t="book" target="_blank"></a>
       </div>
     </div>
-    <div class="stage">
-      <div id="fallback"></div>
-      <canvas id="scene" aria-label="3D gold lotus and gem"></canvas>
-    </div>
+    <canvas id="hero"></canvas>
   </section>
   <section id="about" class="split">
-    <div class="frame arch"><img id="aboutImg" alt=""></div>
-    <div>
-      <h2 data-c="aboutTitle"></h2>
-      <p data-c="about"></p><br>
-      <h3 data-t="philosophy"></h3>
-      <p data-c="philosophy"></p>
-    </div>
+    <img class="arch" id="aboutImg" alt="">
+    <div><h2 data-t="about"></h2><p data-c="about"></p></div>
   </section>
   <section id="services"><h2 data-t="services"></h2><div class="cards" id="cards"></div></section>
-  <section id="gallery"><h2 data-t="gallery"></h2><div class="gallery" id="grid"></div></section>
-  <section id="reviews">
-    <h2 data-t="reviews"></h2>
-    <div id="slider"></div>
-    <div class="arrows">
-      <button class="chip" id="prev">‹</button>
-      <button class="chip" id="next">›</button>
+  <section id="gallery">
+    <h2 data-t="gallery"></h2>
+    <div class="cards" id="grid"></div>
+    <div class="row">
+      <button class="btn" data-t="cinema" data-open="cinema"></button>
+      <button class="btn" data-t="around" data-open="around"></button>
+      <button class="btn" data-t="walk" data-open="walk"></button>
+      <button class="btn video" data-t="video" data-open="video"></button>
     </div>
   </section>
+  <section id="reviews"><h2 data-t="reviews"></h2><div class="cards" id="quotes"></div></section>
   <section id="contact">
-    <div class="box split">
-      <div>
-        <h2 data-t="contactTitle"></h2>
-        <p data-t="contactText"></p>
-        <div class="actions"><a class="btn solid wa" data-t="whatsapp" target="_blank" rel="noopener"></a></div>
-      </div>
-      <div class="info">
-        <h3 data-t="phone"></h3><a class="tel" dir="ltr"></a>
-        <h3 data-t="address"></h3><a class="map" data-c="address" target="_blank" rel="noopener"></a>
-        <div class="social"></div>
-      </div>
-    </div>
+    <h2 data-t="contact"></h2>
+    <p data-c="address"></p>
+    <a class="tel" dir="ltr"></a>
+    <div class="row"><a class="btn solid wa" data-t="book" target="_blank"></a><a class="btn map" data-t="map" target="_blank"></a></div>
+    <div class="row social"></div>
   </section>
 </main>
 <footer>
   <div class="brand" data-c="name"></div>
-  <div class="links" id="footNav"></div>
-  <div><a class="tel" dir="ltr"></a><p data-c="address"></p></div>
-  <div class="social"></div>
-  <p id="copy"></p>
+  <div class="row" id="foot"></div>
+  <a class="tel" dir="ltr"></a>
+  <div class="row social"></div>
+  <p>© <span id="year"></span> <span data-c="name"></span></p>
 </footer>
-<dialog id="box"><img id="big" alt=""><form method="dialog"><button data-t="close"></button></form></dialog>
+<dialog id="viewer">
+  <div class="viewer">
+    <div class="row">
+      <button class="btn" data-t="cinema" data-open="cinema"></button>
+      <button class="btn" data-t="walk" data-open="walk"></button>
+      <button class="btn" data-t="around" data-open="around"></button>
+      <button class="btn video" data-t="video" data-open="video"></button>
+      <button class="btn solid" data-t="close" id="close"></button>
+    </div>
+    <div id="stage"></div>
+  </div>
+</dialog>
 
 <script>
-/* ========== BUSINESS CONFIG: edit this block only. Text pairs are [English, Arabic] ========== */
-const img = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=75`;
+/* ===== معلومات المركز: عدّل هنا فقط. النصوص: [عربي, English] ===== */
+const img = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&h=840&q=75`;
 const CONFIG = {
-  name: ['Beauty Center 3D', 'بيوتي سنتر 3D'],
-  logo: '',               // image URL, or leave empty to show the monogram
-  monogram: 'B3',
-  colors: { bg: '#070707', panel: '#121110', gold: '#c9a45c', light: '#f1dda6' },
-  headline: ['Beauty, shaped in gold', 'جمالٌ يُصاغ بالذهب'],
-  intro: ['A private house of skin, hair and makeup artistry, where every visit is designed around you.', 'دار خاصة لفنون البشرة والشعر والمكياج، نصمّم فيها كل زيارة على مقاسكِ.'],
-  aboutTitle: ['A calm place to be cared for', 'مساحة هادئة للعناية بكِ'],
-  about: ['Our specialists combine careful technique with unhurried attention, from the first consultation to the final mirror.', 'تجمع خبيراتنا بين دقة التقنية والاهتمام المتأني، من الاستشارة الأولى حتى النظرة الأخيرة في المرآة.'],
-  philosophy: ['Enhance, never disguise. We choose treatments that respect your features and your time.', 'نُبرز جمالكِ ولا نُخفيه. نختار ما يحترم ملامحكِ ووقتكِ.'],
-  aboutImage: img('1560066984-138dadb4c035'),
-  services: [ // price: '' hides it
-    { name: ['Signature facial', 'العناية المميزة بالبشرة'], text: ['Deep cleansing, massage and a mask chosen for your skin.', 'تنظيف عميق وتدليك وقناع مختار لبشرتكِ.'], price: '$45' },
-    { name: ['Hair design', 'تصميم الشعر'], text: ['Cut, colour and styling after a personal consultation.', 'قص وصبغة وتسريح بعد استشارة خاصة.'], price: '$35' },
-    { name: ['Bridal makeup', 'مكياج العرائس'], text: ['A trial session and a long-wearing look for your day.', 'جلسة تجريبية وإطلالة ثابتة ليومكِ الكبير.'], price: '$150' },
-    { name: ['Nail atelier', 'العناية بالأظافر'], text: ['Manicure, pedicure and refined nail art.', 'مانيكير وباديكير ورسم أنيق على الأظافر.'], price: '$20' },
-    { name: ['Relaxing massage', 'مساج الاسترخاء'], text: ['An hour of warm oils and quiet.', 'ساعة من الزيوت الدافئة والهدوء.'], price: '$40' },
-    { name: ['Lashes and brows', 'الرموش والحواجب'], text: ['Shaping, tinting and lifting for a defined gaze.', 'تحديد وصبغ ورفع لنظرة أكثر جاذبية.'], price: '' }
+  name: ['بيوتي سنتر 3D', 'Beauty Center 3D'],
+  headline: ['جمالٌ يُصاغ بالذهب', 'Beauty, shaped in gold'],
+  intro: ['دار خاصة لفنون البشرة والشعر والمكياج.', 'A private house of skin, hair and makeup artistry.'],
+  about: ['نُبرز جمالكِ ولا نُخفيه، باهتمام متأنٍّ واختيار يحترم ملامحكِ ووقتكِ.', 'We enhance rather than disguise, with unhurried care that respects your features and your time.'],
+  colors: { gold: '#c9a45c', light: '#f1dda6' },
+  facade: '', // صورة الواجهة (الباب في المنتصف)، مثال: 'facade.jpg'
+  pano: '',   // صورة 360 حقيقية بنسبة 2:1، مثال: 'pano.jpg'
+  video: '',  // فيديو الذكاء الاصطناعي، مثال: 'tour.mp4'
+  places: [
+    { src: img('1560066984-138dadb4c035'), name: ['الصالون', 'Salon'] },
+    { src: img('1522337360788-8b13dee7a37e'), name: ['الشعر', 'Hair'] },
+    { src: img('1570172619644-dfd03ed5d881'), name: ['البشرة', 'Skin'] },
+    { src: img('1604654894610-df63bc536371'), name: ['الأظافر', 'Nails'] },
+    { src: img('1487412947147-5cebf100ffc2'), name: ['المكياج', 'Makeup'] },
+    { src: img('1544161515-4ab6ce6db874'), name: ['المساج', 'Massage'] }
   ],
-  gallery: ['1522337360788-8b13dee7a37e','1570172619644-dfd03ed5d881','1604654894610-df63bc536371','1487412947147-5cebf100ffc2','1544161515-4ab6ce6db874','1560066984-138dadb4c035'].map(img),
-  reviews: [ // sample text: replace with real customer reviews
-    { text: ['The facial left my skin calm and bright.', 'تركت العناية بشرتي هادئة ومشرقة.'], by: ['Sample client A', 'زبونة تجريبية أ'] },
-    { text: ['My makeup looked beautiful all evening.', 'بقي مكياجي جميلاً طوال السهرة.'], by: ['Sample client B', 'زبونة تجريبية ب'] },
-    { text: ['Elegant, clean and exactly on time.', 'أناقة ونظافة والتزام تام بالموعد.'], by: ['Sample client C', 'زبونة تجريبية ج'] }
+  services: [
+    [['العناية بالبشرة', 'Facial care'], ['تنظيف عميق وقناع مناسب لبشرتكِ.', 'Deep cleansing and a mask for your skin.'], '$45'],
+    [['تصميم الشعر', 'Hair design'], ['قص وصبغة وتسريح.', 'Cut, colour and styling.'], '$35'],
+    [['مكياج العرائس', 'Bridal makeup'], ['إطلالة ثابتة ليومكِ الكبير.', 'A long-wearing look for your day.'], '$150'],
+    [['الأظافر', 'Nails'], ['مانيكير وباديكير.', 'Manicure and pedicure.'], '$20'],
+    [['المساج', 'Massage'], ['ساعة من الاسترخاء.', 'An hour of calm.'], '$40'],
+    [['الرموش والحواجب', 'Lashes and brows'], ['تحديد ورفع وصبغ.', 'Shaping, lifting and tinting.'], '']
+  ],
+  reviews: [ // نماذج: استبدلها بآراء حقيقية
+    ['رأي تجريبي: خدمة راقية ونظافة ممتازة.', 'Sample review: refined and spotless.'],
+    ['رأي تجريبي: بقي المكياج ثابتاً طوال السهرة.', 'Sample review: the makeup lasted all night.']
   ],
   phone: '+961 70 000 000',
-  whatsapp: '96170000000', // digits only, with country code
-  address: ['Main Street, Beirut, Lebanon', 'الشارع الرئيسي، بيروت، لبنان'],
+  whatsapp: '96170000000',
+  address: ['الشارع الرئيسي، بيروت، لبنان', 'Main Street, Beirut, Lebanon'],
   social: { Instagram: 'https://instagram.com/', Facebook: 'https://facebook.com/', TikTok: 'https://tiktok.com/' }
 };
-
-/* ========== INTERFACE TRANSLATIONS ========== */
 const T = {
-  home:['Home','الرئيسية'], about:['About','من نحن'], services:['Services','خدماتنا'], gallery:['Gallery','المعرض'], reviews:['Reviews','آراء العملاء'], contact:['Contact','تواصل معنا'],
-  book:['Book on WhatsApp','احجزي عبر واتساب'], explore:['View services','تصفّحي الخدمات'], philosophy:['Our philosophy','فلسفتنا'], reserve:['Book','احجزي'],
-  contactTitle:['Reserve your visit','احجزي زيارتكِ'], contactText:['Send us a message with the service and time you prefer.','أرسلي لنا الخدمة والوقت المناسبين لكِ.'],
-  whatsapp:['Message on WhatsApp','راسلينا على واتساب'], phone:['Phone','الهاتف'], address:['Address','العنوان'], close:['Close','إغلاق'], rights:['All rights reserved.','جميع الحقوق محفوظة.'],
-  menu:['Menu','القائمة'], prev:['Previous review','الرأي السابق'], next:['Next review','الرأي التالي'], view:['Enlarge photo','تكبير الصورة']
+  home:['الرئيسية','Home'], about:['من نحن','About'], services:['خدماتنا','Services'], gallery:['المعرض','Gallery'], reviews:['آراء العملاء','Reviews'], contact:['تواصل معنا','Contact'],
+  book:['احجزي عبر واتساب','Book on WhatsApp'], tour:['ادخلي المركز','Enter the center'], cinema:['مشهد سينمائي','Cinematic'], walk:['جولة 3D','3D walk'], around:['نظرة 360°','360° view'], video:['الفيديو','Video'], close:['إغلاق','Close'], map:['الموقع على الخريطة','Open map']
 };
 
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 let i = 0;
-try { i = localStorage.getItem('lang') === 'ar' ? 1 : 0; } catch (e) {}
-const t = v => Array.isArray(v) ? v[i] : v;
-const wa = msg => `https://wa.me/${CONFIG.whatsapp}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
-
-Object.entries(CONFIG.colors).forEach(([k, v]) => document.documentElement.style.setProperty('--' + k, v));
-if (CONFIG.logo) {
-  const logo = new Image(); logo.src = CONFIG.logo; logo.alt = ''; $('#mark').append(logo);
-} else $('#mark').textContent = CONFIG.monogram;
-$('#fallback').textContent = CONFIG.monogram;
-$('#aboutImg').onerror = e => e.target.hidden = true;
-$('#aboutImg').src = CONFIG.aboutImage;
+try { i = +localStorage.getItem('lang') || 0; } catch (e) {}
+const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+for (const k in CONFIG.colors) document.documentElement.style.setProperty('--' + k, CONFIG.colors[k]);
 
 function render() {
-  const root = document.documentElement;
-  root.lang = i ? 'ar' : 'en';
-  root.dir = i ? 'rtl' : 'ltr';
-  document.title = t(CONFIG.name);
-  $$('[data-t]').forEach(e => e.textContent = t(T[e.dataset.t]));
-  $$('[data-c]').forEach(e => e.textContent = t(CONFIG[e.dataset.c]));
-  const links = ['home','about','services','gallery','reviews','contact'].map(k => `<a href="#${k}">${t(T[k])}</a>`).join('');
-  $('#nav').innerHTML = $('#footNav').innerHTML = links;
-  $('#cards').innerHTML = CONFIG.services.map(s => `<article class="card"><h3>${t(s.name)}</h3><p>${t(s.text)}</p>
-    <div class="row"><bdi>${s.price}</bdi><a class="btn" target="_blank" rel="noopener" href="${wa(t(T.book) + ': ' + t(s.name))}">${t(T.reserve)}</a></div></article>`).join('');
-  $('#grid').innerHTML = CONFIG.gallery.map((src, n) => `<button class="frame" aria-label="${t(T.view)} ${n + 1}"><img src="${src}" alt="" loading="lazy" onerror="this.hidden=true"></button>`).join('');
-  $('#slider').innerHTML = CONFIG.reviews.map(r => `<figure><blockquote>${t(r.text)}</blockquote><figcaption>${t(r.by)}</figcaption></figure>`).join('');
-  $$('.wa').forEach(a => a.href = wa(t(T.book)));
+  document.documentElement.lang = i ? 'en' : 'ar';
+  document.documentElement.dir = i ? 'ltr' : 'rtl';
+  document.title = CONFIG.name[i];
+  $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][i]);
+  $$('[data-c]').forEach(e => e.textContent = CONFIG[e.dataset.c][i]);
+  $('#nav').innerHTML = $('#foot').innerHTML = ['home','about','services','gallery','reviews','contact'].map(k => `<a href="#${k}">${T[k][i]}</a>`).join('');
+  $('#cards').innerHTML = CONFIG.services.map(([n, d, p]) => `<article class="card"><h3>${n[i]}</h3><p>${d[i]}</p><div class="row"><bdi>${p}</bdi><a class="btn" target="_blank" href="${wa(T.book[i] + ': ' + n[i])}">${T.book[i]}</a></div></article>`).join('');
+  $('#grid').innerHTML = CONFIG.places.map((p, n) => `<button data-open="cinema" data-n="${n}"><img src="${p.src}" alt="${p.name[i]}" loading="lazy"></button>`).join('');
+  $('#quotes').innerHTML = CONFIG.reviews.map(r => `<blockquote class="card">${r[i]}</blockquote>`).join('');
+  $$('.wa').forEach(a => a.href = wa(T.book[i]));
   $$('.tel').forEach(a => { a.textContent = CONFIG.phone; a.href = 'tel:' + CONFIG.phone.replace(/\s/g, ''); });
-  $('.map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.address[0]);
-  $$('.social').forEach(e => e.innerHTML = Object.entries(CONFIG.social).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(''));
-  $('#copy').textContent = `© ${new Date().getFullYear()} ${t(CONFIG.name)}. ${t(T.rights)}`;
-  $('#lang').textContent = i ? 'EN' : 'عربي';
-  ['menu','prev','next'].forEach(k => $('#' + k).setAttribute('aria-label', t(T[k])));
-  $('#prev').textContent = i ? '›' : '‹';
-  $('#next').textContent = i ? '‹' : '›';
-  $('#slider').scrollTo({ left: 0 });
+  $$('.social').forEach(e => e.innerHTML = Object.entries(CONFIG.social).map(([n, u]) => `<a href="${u}" target="_blank">${n}</a>`).join(''));
+  $('.map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.address[1]);
+  $$('.video').forEach(b => b.hidden = !CONFIG.video);
+  $('#lang').textContent = i ? 'عربي' : 'EN';
 }
-
-function setMenu(open) {
-  $('#nav').classList.toggle('open', open);
-  $('#menu').setAttribute('aria-expanded', open);
-}
-$('#lang').onclick = () => {
-  i = 1 - i;
-  try { localStorage.setItem('lang', i ? 'ar' : 'en'); } catch (e) {}
-  render();
-};
-$('#menu').onclick = () => setMenu(!$('#nav').classList.contains('open'));
-$('#nav').onclick = e => { if (e.target.closest('a')) setMenu(false); };
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-const slide = d => $('#slider').scrollBy({ left: d * (i ? -1 : 1) * ($('#slider figure').offsetWidth + 22), behavior: 'smooth' });
-$('#prev').onclick = () => slide(-1);
-$('#next').onclick = () => slide(1);
-$('#grid').onclick = e => {
-  const photo = e.target.closest('button')?.querySelector('img');
-  if (photo && !photo.hidden) { $('#big').src = photo.src; $('#box').showModal(); }
-};
+$('#lang').onclick = () => { i = 1 - i; try { localStorage.setItem('lang', i); } catch (e) {} render(); };
+$('#menu').onclick = () => $('#nav').classList.toggle('open');
+$('#nav').onclick = () => $('#nav').classList.remove('open');
+$('#aboutImg').src = CONFIG.places[0].src;
+$('#year').textContent = new Date().getFullYear();
 render();
 
-/* ========== THREE.JS: gold lotus, floating gem, orbit rings, pearls ========== */
-async function init3D() {
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-  const canvas = $('#scene');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 900 ? 1.5 : 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 60);
+/* ===== العارض: سينمائي، جولة 3D، 360، فيديو ===== */
+const lib = () => import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+const stage = $('#stage'), viewer = $('#viewer');
+let timer, renderer, run = 0;
 
-  // Studio light panels, baked into an environment map for real metal reflections
-  const studio = new THREE.Scene();
-  studio.background = new THREE.Color('#15100a');
-  [['#fff2d0',-5,4,3,3,7,5], ['#ffc978',6,1,1,2,8,3], ['#ffffff',0,7,0,6,6,2], ['#8a6a35',0,-4,5,9,2,2]].forEach(([c,x,y,z,w,h,power]) => {
-    const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(power), side: THREE.DoubleSide }));
-    panel.position.set(x, y, z); panel.lookAt(0, 0, 0); studio.add(panel);
+function stop() {
+  run++;
+  clearInterval(timer);
+  renderer?.setAnimationLoop(null);
+  stage.onpointerdown = stage.onpointermove = stage.onpointerup = stage.onclick = null;
+  stage.innerHTML = '';
+}
+function open(mode, start = 0) {
+  stop();
+  if (!viewer.open) viewer.showModal();
+  if (mode === 'video') stage.innerHTML = `<video src="${CONFIG.video}" controls autoplay muted playsinline></video>`;
+  else if (mode === 'cinema') cinema(start);
+  else space(mode, run).catch(() => cinema(0));
+}
+function cinema(n) {
+  stop();
+  const slides = [...CONFIG.places];
+  if (CONFIG.facade) slides.unshift({ src: CONFIG.facade, name: CONFIG.name });
+  if (CONFIG.facade && n) n++;
+  const show = () => {
+    const s = slides[n++ % slides.length];
+    stage.innerHTML = `<img src="${s.src}" alt=""><div id="caption">${s.name[i]}</div>`;
+    stage.firstChild.animate([{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, offset: .2 }, { opacity: 1, transform: 'scale(1.2)' }], { duration: 5000, fill: 'forwards' });
+  };
+  const play = () => { clearInterval(timer); show(); timer = setInterval(show, 5000); };
+  stage.onclick = play;
+  play();
+}
+
+async function space(mode, id) {
+  const THREE = await lib();
+  if (id !== run) return;
+  renderer ||= new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  stage.append(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(65, 1, .1, 80);
+  const flat = color => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+  const gold = flat(CONFIG.colors.gold), dark = flat('#191512');
+  const add = (geo, mat, x, y, z, parent = scene) => {
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, y, z);
+    parent.add(mesh);
+    return mesh;
+  };
+  const plane = (w, h, mat, x, y, z, p) => add(new THREE.PlaneGeometry(w, h), mat, x, y, z, p);
+  const photo = src => {
+    const mat = flat('#2b2214');
+    new THREE.TextureLoader().load(src, map => {
+      map.colorSpace = THREE.SRGBColorSpace;
+      mat.map = map; mat.color.set('#ffffff'); mat.needsUpdate = true;
+    });
+    return mat;
+  };
+  const framed = (src, w, x, y, z, turn) => {
+    const g = new THREE.Group();
+    g.position.set(x, y, z);
+    g.rotation.y = turn;
+    scene.add(g);
+    plane(w + .12, w * .7 + .12, gold, 0, 0, 0, g);
+    plane(w, w * .7, photo(src), 0, 0, .02, g);
+  };
+  const places = CONFIG.places, length = Math.ceil(places.length / 2) * 4.6 + 4;
+  let doors = [], front, began = null, yaw = 0, last = null;
+
+  if (mode === 'walk') {
+    plane(8, length, flat('#241d15'), 0, 0, -length / 2).rotation.x = -Math.PI / 2;
+    plane(8, length, dark, 0, 5, -length / 2).rotation.x = Math.PI / 2;
+    [-4, 4].forEach(x => plane(length, 5, dark, x, 2.5, -length / 2).rotation.y = Math.PI / 2);
+    plane(8, 5, dark, 0, 2.5, -length);
+    framed(places[0].src, 5, 0, 2.4, -length + .1, 0);
+    places.forEach((p, k) => {
+      const side = k % 2 ? 1 : -1;
+      framed(p.src, 4, side * 3.9, 2.2, -4 - Math.floor(k / 2) * 4.6, -side * Math.PI / 2);
+    });
+    for (let z = -2; z > -length; z -= 3) {
+      plane(7.8, .06, gold, 0, .01, z).rotation.x = -Math.PI / 2;
+      plane(3, .15, flat('#fff0cc'), 0, 4.98, z).rotation.x = Math.PI / 2;
+    }
+    [-3.25, 3.25].forEach(x => plane(3.5, 5, dark, x, 2.5, 0));
+    plane(3, 1.6, dark, 0, 4.2, 0);
+    doors = [-1, 1].map(s => {
+      const hinge = new THREE.Group();
+      hinge.position.x = s * 1.5;
+      scene.add(hinge);
+      plane(1.48, 3.4, flat('#2b2214'), -s * .75, 1.7, 0, hinge);
+      plane(.06, .8, gold, -s * 1.32, 1.6, .02, hinge);
+      return hinge;
+    });
+    const sign = document.createElement('canvas');
+    sign.width = 1024; sign.height = 192;
+    const c = sign.getContext('2d');
+    c.fillStyle = CONFIG.colors.light;
+    c.font = '600 90px serif';
+    c.textAlign = 'center';
+    c.fillText(CONFIG.name[i], 512, 125, 980);
+    const text = flat('#ffffff');
+    text.map = new THREE.CanvasTexture(sign);
+    text.transparent = true;
+    plane(5, .94, text, 0, 4.2, .05);
+    if (CONFIG.facade) {
+      const mat = photo(CONFIG.facade);
+      mat.transparent = true;
+      front = plane(8, 5.6, mat, 0, 2.5, .3);
+    }
+    const enter = document.createElement('button');
+    enter.id = 'enter';
+    enter.className = 'btn solid';
+    enter.textContent = T.tour[i];
+    enter.onclick = () => { began = performance.now(); enter.remove(); };
+    stage.append(enter);
+  } else if (CONFIG.pano) {
+    add(new THREE.SphereGeometry(20, 60, 40), photo(CONFIG.pano), 0, 2, 0).scale.x = -1;
+  } else {
+    places.forEach((p, k) => {
+      const a = k / places.length * Math.PI * 2;
+      framed(p.src, 33 / places.length, Math.sin(a) * 6, 2, -Math.cos(a) * 6, -a);
+    });
+  }
+
+  stage.onpointerdown = e => last = e.clientX;
+  stage.onpointermove = e => { if (last !== null) { yaw -= (e.clientX - last) * .005; last = e.clientX; } };
+  stage.onpointerup = () => last = null;
+
+  renderer.setAnimationLoop(now => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = w < h ? 80 : 62;
+    camera.updateProjectionMatrix();
+    const p = began === null ? 0 : Math.min(Math.max(now - began, 0) / 16000, 1);
+    const z = mode === 'walk' ? 8 - p * (length + 1) : 0;
+    doors.forEach((d, k) => d.rotation.y = (k ? -1 : 1) * Math.min(p * 8, 1.7));
+    if (front) { front.material.opacity = Math.max(1 - p * 7, 0); front.visible = p < .15; }
+    const sway = mode === 'walk' && p > .3 && p < .95 ? Math.sin((p - .3) / .65 * Math.PI * 6) * .8 : 0;
+    const angle = yaw + sway + (mode === 'around' && last === null ? now * .00008 : 0);
+    camera.position.set(0, 2, z);
+    camera.lookAt(Math.sin(angle), 2, z - Math.cos(angle));
+    renderer.render(scene, camera);
   });
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(studio, .04).texture;
-  const key = new THREE.DirectionalLight('#ffe6b0', 2); key.position.set(3, 4, 5); scene.add(key);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]');
+  if (b) open(b.dataset.open, +b.dataset.n || 0);
+});
+$('#close').onclick = () => viewer.close();
+viewer.addEventListener('close', stop);
 
-  const metal = (color, roughness) => new THREE.MeshStandardMaterial({ color, metalness: 1, roughness });
-  const gold = metal(CONFIG.colors.gold, .22), pale = metal(CONFIG.colors.light, .08);
-  const art = new THREE.Group(), lotus = new THREE.Group();
-  scene.add(art); art.add(lotus); lotus.position.y = -.8;
-
-  const petal = new THREE.SphereGeometry(1, 32, 24);
-  [[6,.35,.9], [8,.8,1.05], [10,1.25,1.15]].forEach(([count, tilt, size], layer) => {
+/* ===== مجسّم الواجهة الرئيسية: لوتس وجوهرة وحلقات ===== */
+async function hero() {
+  const THREE = await lib();
+  const canvas = $('#hero');
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 50);
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color('#2a1f10');
+  [[-5,4,3], [6,1,2], [0,7,0]].forEach(p => {
+    const light = new THREE.Mesh(new THREE.SphereGeometry(2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff0cc').multiplyScalar(5) }));
+    light.position.set(...p);
+    studio.add(light);
+  });
+  scene.environment = new THREE.PMREMGenerator(r).fromScene(studio, .04).texture;
+  const metal = new THREE.MeshStandardMaterial({ color: CONFIG.colors.gold, metalness: 1, roughness: .18 });
+  const art = new THREE.Group();
+  scene.add(art);
+  const petal = new THREE.SphereGeometry(1, 24, 16);
+  [[6,.35], [8,.8], [10,1.25]].forEach(([count, tilt]) => {
     for (let n = 0; n < count; n++) {
-      const pivot = new THREE.Group(), hinge = new THREE.Group(), mesh = new THREE.Mesh(petal, gold);
-      pivot.rotation.y = n / count * Math.PI * 2 + layer * .3;
-      hinge.rotation.x = tilt;
-      mesh.scale.set(.27 * size, .7 * size, .045);
-      mesh.position.y = .68 * size;
-      hinge.add(mesh); pivot.add(hinge); lotus.add(pivot);
+      const pivot = new THREE.Group(), mesh = new THREE.Mesh(petal, metal);
+      pivot.rotation.set(tilt, n / count * Math.PI * 2, 0, 'YXZ');
+      pivot.position.y = -.8;
+      mesh.scale.set(.27, .75, .045);
+      mesh.position.y = .72;
+      pivot.add(mesh);
+      art.add(pivot);
     }
   });
-
-  const profile = [[0,-.6], [.55,.05], [.36,.3], [0,.3]].map(p => new THREE.Vector2(...p));
-  const gemMat = metal('#fff0c8', .04); gemMat.flatShading = true;
-  const gem = new THREE.Mesh(new THREE.LatheGeometry(profile, 10), gemMat);
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.45), metal);
   art.add(gem);
-
-  const rings = [[1.85,1.25,.2], [2.1,1.8,-.55]].map(([r, x, y]) => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .018, 12, 160), pale);
-    ring.rotation.set(x, y, 0); art.add(ring); return ring;
+  const rings = [1.2, 1.9].map(tilt => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.9, .025, 12, 120), metal);
+    ring.rotation.x = tilt;
+    art.add(ring);
+    return ring;
   });
-  const orbit = new THREE.Group(); art.add(orbit);
-  for (let n = 0; n < 9; n++) {
-    const a = n / 9 * Math.PI * 2;
-    const pearl = new THREE.Mesh(new THREE.SphereGeometry(n % 3 ? .06 : .12, 24, 16), n % 2 ? gold : pale);
-    pearl.position.set(Math.cos(a) * 1.9, Math.sin(a * 2) * .55, Math.sin(a) * 1.9);
-    orbit.add(pearl);
-  }
-  const dust = new Float32Array(600).map(() => (Math.random() - .5) * 7);
-  const points = new THREE.Points(
-    new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(dust, 3)),
-    new THREE.PointsMaterial({ color: CONFIG.colors.light, size: .018, transparent: true, opacity: .6 }));
-  scene.add(points);
-
-  const resize = () => {
+  let mx = 0, drag = 0;
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') mx = e.clientX / innerWidth - .5;
+    else if (e.target === canvas) drag += e.movementX * .01;
+  });
+  r.setAnimationLoop(t => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
+    if (viewer.open || canvas.getBoundingClientRect().bottom < 0) return;
+    r.setSize(w, h, false);
     camera.aspect = w / h;
     camera.position.set(0, 1.4, Math.max(7, 6.4 / camera.aspect));
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
-  };
-  new ResizeObserver(resize).observe(canvas); resize();
-
-  let mx = 0, my = 0, drag = 0, lastX = null;
-  addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }
+    art.rotation.y = t * .0002 + mx + drag;
+    gem.position.y = .9 + Math.sin(t * .0015) * .1;
+    gem.rotation.y = t * .001;
+    rings.forEach((ring, k) => ring.rotation.y = Math.sin(t * .0004 + k * 2) * .6);
+    r.render(scene, camera);
   });
-  canvas.onpointerdown = e => { lastX = e.clientX; canvas.setPointerCapture(e.pointerId); };
-  canvas.onpointermove = e => { if (lastX !== null) { drag += (e.clientX - lastX) * .01; lastX = e.clientX; } };
-  canvas.onpointerup = canvas.onpointercancel = () => lastX = null;
-
-  let visible = true, time = 0, last = 0;
-  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(canvas);
-  const speed = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
-  renderer.setAnimationLoop(now => {
-    const dt = Math.min((now - last) / 1000, .05); last = now;
-    if (!visible) return;
-    time += dt * speed;
-    art.rotation.y += (time * .18 + drag + mx * .9 - art.rotation.y) * .07;
-    art.rotation.x += (my * .35 - art.rotation.x) * .05;
-    gem.position.y = .85 + Math.sin(time * 1.3) * .1;
-    gem.rotation.y = time * .7;
-    orbit.rotation.y = time * .35;
-    rings[0].rotation.z = time * .2;
-    rings[1].rotation.z = -time * .14;
-    points.rotation.y = time * .025;
-    renderer.render(scene, camera);
-  });
-  $('#fallback').hidden = true;
 }
-init3D().catch(() => { $('#scene').hidden = true; $('#fallback').hidden = false; });
+hero().catch(() => $('#hero').hidden = true);
 </script>
 </body>
 </html>
