@@ -3,55 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beauty Center 3D</title>
+<title>Beauty Center</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@300;500&family=El+Messiri:wght@600&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#c9a45c;--light:#f1dda6;--line:#c9a45c47;--head:'Cormorant Garamond',serif;--body:'Jost',sans-serif}
-[dir=rtl]{--head:'El Messiri',serif;--body:'Tajawal',sans-serif}
+:root{--g:#c9a45c;--l:#f3dfab;--line:#c9a45c40;--h:'Cormorant Garamond',serif;--b:'Jost',sans-serif}
+[dir=rtl]{--h:'El Messiri',serif;--b:'Tajawal',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:#070707;color:#eee9df;font:300 1.05rem/1.8 var(--body);overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:#080706;color:#eee8dc;font:300 1.05rem/1.8 var(--b);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,.brand{font-family:var(--head);line-height:1.3;color:var(--light)}
-h1{font-size:clamp(2.5rem,6vw,4.6rem)}
-h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:24px}
-header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:#070707e6;border-bottom:1px solid var(--line)}
+h1,h2,h3,.brand{font-family:var(--h);color:var(--l);line-height:1.3}
+h1{font-size:clamp(2.8rem,8vw,5.6rem)}
+h2{font-size:clamp(2.1rem,5vw,3.3rem);text-align:center;margin-bottom:40px}
+h2::after{content:'';display:block;width:70px;height:1px;background:var(--g);margin:14px auto 0}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:linear-gradient(#000e,#0009);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{font-size:1.2rem}
 nav{display:flex;gap:24px}
 #menu{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--gold);border-radius:40px;transition:.3s}
-.btn:hover{transform:translateY(-2px)}
-.solid{background:linear-gradient(120deg,#9c7a38,var(--light),var(--gold));color:#15100a;font-weight:500}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
-section{padding:90px 6vw;max-width:1300px;margin:auto}
-.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center}
-#home{min-height:100svh}
-#hero{width:100%;height:min(65vh,600px);touch-action:pan-y;background:radial-gradient(circle,#2a2012,transparent 65%)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
-.card{padding:28px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1611,#100f0e);transition:.4s}
-.card:hover{border-color:var(--gold);transform:translateY(-5px)}
-img{max-width:100%;display:block}
-.arch{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);border-radius:300px 300px 6px 6px}
-#grid button{overflow:hidden;border:1px solid var(--line);aspect-ratio:10/7}
-#grid img{width:100%;height:100%;object-fit:cover;transition:.7s}
-#grid button:hover img{transform:scale(1.07)}
-footer{text-align:center;padding:40px 6vw;border-top:1px solid var(--line)}
-footer .row{justify-content:center}
-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:#070707;color:#eee9df}
-.viewer{height:100%;display:flex;flex-direction:column}
-.viewer .row{margin:0;padding:10px;justify-content:center;gap:8px}
-#stage{position:relative;flex:1;overflow:hidden;touch-action:none}
-#stage canvas,#stage img,#stage video{position:absolute;inset:0;width:100%;height:100%}
-#stage img{object-fit:cover}
-#stage video{object-fit:contain}
-#caption{position:absolute;bottom:20px;width:100%;text-align:center;font:600 1.6rem var(--head);text-shadow:0 2px 10px #000;pointer-events:none}
-#enter{position:absolute;bottom:70px;left:50%;translate:-50%;z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--g);border-radius:40px;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px #c9a45c40}
+.solid{background:linear-gradient(110deg,#a8833d,#f3dfab,#c9a45c);color:#171006;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+#home{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 6vw 40px;overflow:hidden}
+#bg{position:absolute;inset:0;background:center/cover;opacity:.3;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.15)}}
+#home::after{content:'';position:absolute;inset:0;background:radial-gradient(transparent,#080706 85%);pointer-events:none}
+.hero{position:relative;z-index:1}
+#gem{width:min(90vw,520px);height:34svh;display:block;margin:auto}
+section.s{max-width:1200px;margin:auto;padding:90px 6vw}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.card{border:1px solid var(--line);background:#12100d;border-radius:180px 180px 8px 8px;overflow:hidden;text-align:center;transition:.4s}
+.card:hover{border-color:var(--g);transform:translateY(-8px)}
+.card img{width:100%;height:260px;object-fit:cover;display:block}
+.card div{padding:22px}
+.card bdi{display:block;color:var(--g);font-size:1.4rem;margin:8px}
+#mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:10px}
+#mosaic button{overflow:hidden;border:1px solid var(--line)}
+#mosaic button:first-child{grid-area:span 2/span 2}
+#mosaic img{width:100%;height:100%;object-fit:cover;transition:.8s}
+#mosaic button:hover img{transform:scale(1.1)}
+blockquote{border:1px solid var(--line);padding:34px;text-align:center;font:600 1.35rem var(--h)}
+.center{text-align:center}
+footer{text-align:center;padding:40px 6vw 90px;border-top:1px solid var(--line)}
+#float{position:fixed;bottom:18px;inset-inline-end:18px;z-index:8}
+#intro{position:fixed;inset:0;z-index:99;background:#000;overflow:hidden;transition:opacity 1s}
+#shots img,#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:transform 2.6s 1.4s ease-in,opacity 1s 3s}
+#gate h3{position:relative;z-index:2;font-size:clamp(1.8rem,7vw,3rem)}
+#doorway{display:flex;width:min(72vw,360px);height:min(60svh,540px);border:3px solid var(--g);border-radius:200px 200px 0 0;box-shadow:0 0 0 200vmax #0d0a07,0 0 60px #c9a45c80;perspective:900px;overflow:hidden}
+.door{flex:1;background:linear-gradient(120deg,#2d2314,#0f0c08 70%);border:1px solid var(--g);box-shadow:inset 0 0 0 14px #17120b,inset 0 0 0 15px var(--g);transition:transform 2.2s .5s ease-in-out;transform-origin:left}
+.door:last-child{transform-origin:right}
+.go .door:first-child{transform:rotateY(105deg)}
+.go .door:last-child{transform:rotateY(-105deg)}
+#gate.go{transform:scale(4);opacity:0}
+#caption{position:absolute;bottom:13%;width:100%;text-align:center;font:600 2.2rem var(--h);text-shadow:0 3px 14px #000;z-index:3}
+#skip{position:absolute;top:18px;inset-inline-end:18px;z-index:4;background:#0009}
+#box{margin:auto;max-width:94vw;background:#000;border:1px solid var(--g)}
+#box img{display:block;max-width:100%;max-height:85svh}
+#box::backdrop{background:#000e}
 [hidden]{display:none!important}
-@media(max-width:850px){
+@media(max-width:800px){
 #menu{display:inline-flex}
-nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;padding:16px 6vw;background:#0b0a09}
+nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;padding:16px 6vw;background:#0b0907}
 nav.open{display:flex}
+#mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
 .brand{font-size:1rem}
 }
 </style>
@@ -63,108 +79,73 @@ nav.open{display:flex}
   <div><button class="btn" id="lang"></button> <button class="btn" id="menu">☰</button></div>
 </header>
 <main>
-  <section id="home" class="split">
-    <div>
+  <section id="home">
+    <div id="bg"></div>
+    <div class="hero">
+      <canvas id="gem"></canvas>
       <h1 data-c="headline"></h1>
       <p data-c="intro"></p>
       <div class="row">
-        <button class="btn solid" data-t="tour" data-open="walk"></button>
-        <a class="btn wa" data-t="book" target="_blank"></a>
+        <a class="btn solid wa" data-t="book" target="_blank"></a>
+        <button class="btn" id="replay" data-t="enter"></button>
       </div>
     </div>
-    <canvas id="hero"></canvas>
   </section>
-  <section id="about" class="split">
-    <img class="arch" id="aboutImg" alt="">
-    <div><h2 data-t="about"></h2><p data-c="about"></p></div>
-  </section>
-  <section id="services"><h2 data-t="services"></h2><div class="cards" id="cards"></div></section>
-  <section id="gallery">
-    <h2 data-t="gallery"></h2>
-    <div class="cards" id="grid"></div>
-    <div class="row">
-      <button class="btn" data-t="cinema" data-open="cinema"></button>
-      <button class="btn" data-t="around" data-open="around"></button>
-      <button class="btn" data-t="walk" data-open="walk"></button>
-      <button class="btn video" data-t="video" data-open="video"></button>
-    </div>
-  </section>
-  <section id="reviews"><h2 data-t="reviews"></h2><div class="cards" id="quotes"></div></section>
-  <section id="contact">
+  <section class="s center" id="about"><h2 data-t="about"></h2><p data-c="about"></p></section>
+  <section class="s" id="services"><h2 data-t="services"></h2><div class="grid" id="cards"></div></section>
+  <section class="s" id="gallery"><h2 data-t="gallery"></h2><div id="mosaic"></div></section>
+  <section class="s" id="reviews"><h2 data-t="reviews"></h2><div class="grid" id="quotes"></div></section>
+  <section class="s center" id="contact">
     <h2 data-t="contact"></h2>
     <p data-c="address"></p>
-    <a class="tel" dir="ltr"></a>
-    <div class="row"><a class="btn solid wa" data-t="book" target="_blank"></a><a class="btn map" data-t="map" target="_blank"></a></div>
+    <a id="tel" dir="ltr"></a>
+    <div class="row"><a class="btn solid wa" data-t="book" target="_blank"></a><a class="btn" id="map" data-t="map" target="_blank"></a></div>
     <div class="row social"></div>
   </section>
 </main>
 <footer>
-  <div class="brand" data-c="name"></div>
+  <h3 data-c="name"></h3>
   <div class="row" id="foot"></div>
-  <a class="tel" dir="ltr"></a>
   <div class="row social"></div>
   <p>© <span id="year"></span> <span data-c="name"></span></p>
 </footer>
-<dialog id="viewer">
-  <div class="viewer">
-    <div class="row">
-      <button class="btn" data-t="cinema" data-open="cinema"></button>
-      <button class="btn" data-t="walk" data-open="walk"></button>
-      <button class="btn" data-t="around" data-open="around"></button>
-      <button class="btn video" data-t="video" data-open="video"></button>
-      <button class="btn solid" data-t="close" id="close"></button>
-    </div>
-    <div id="stage"></div>
-  </div>
-</dialog>
+<a class="btn solid wa" id="float" target="_blank">WhatsApp</a>
+<dialog id="box"><img alt=""><form method="dialog"><button class="btn" data-t="close"></button></form></dialog>
+<div id="intro" hidden></div>
 
 <script>
-/* ===== معلومات المركز: عدّل هنا فقط. النصوص: [عربي, English] ===== */
-const img = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&h=840&q=75`;
+/* ===== معلومات المركز: عدّل هنا. النصوص [عربي, English] ===== */
+const pic = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=75`;
 const CONFIG = {
-  name: ['بيوتي سنتر 3D', 'Beauty Center 3D'],
-  headline: ['جمالٌ يُصاغ بالذهب', 'Beauty, shaped in gold'],
-  intro: ['دار خاصة لفنون البشرة والشعر والمكياج.', 'A private house of skin, hair and makeup artistry.'],
-  about: ['نُبرز جمالكِ ولا نُخفيه، باهتمام متأنٍّ واختيار يحترم ملامحكِ ووقتكِ.', 'We enhance rather than disguise, with unhurried care that respects your features and your time.'],
-  colors: { gold: '#c9a45c', light: '#f1dda6' },
-  facade: '', // صورة الواجهة (الباب في المنتصف)، مثال: 'facade.jpg'
-  pano: '',   // صورة 360 حقيقية بنسبة 2:1، مثال: 'pano.jpg'
-  video: '',  // فيديو الذكاء الاصطناعي، مثال: 'tour.mp4'
-  places: [
-    { src: img('1560066984-138dadb4c035'), name: ['الصالون', 'Salon'] },
-    { src: img('1522337360788-8b13dee7a37e'), name: ['الشعر', 'Hair'] },
-    { src: img('1570172619644-dfd03ed5d881'), name: ['البشرة', 'Skin'] },
-    { src: img('1604654894610-df63bc536371'), name: ['الأظافر', 'Nails'] },
-    { src: img('1487412947147-5cebf100ffc2'), name: ['المكياج', 'Makeup'] },
-    { src: img('1544161515-4ab6ce6db874'), name: ['المساج', 'Massage'] }
-  ],
+  name: ['بيوتي سنتر', 'Beauty Center'],
+  headline: ['جمالكِ يستحق الذهب', 'Your beauty deserves gold'],
+  intro: ['تجربة عناية فاخرة للبشرة والشعر والمكياج.', 'A luxury experience for skin, hair and makeup.'],
+  about: ['نُبرز جمالكِ باهتمام متأنٍّ، في مكان هادئ صُمّم لراحتكِ.', 'We bring out your beauty with unhurried care, in a calm space made for you.'],
+  video: '', // ضع اسم فيديو حقيقي مثل 'enter.mp4' ليحل محل المشهد المتحرك
+  photos: ['1560066984-138dadb4c035','1522337360788-8b13dee7a37e','1570172619644-dfd03ed5d881','1604654894610-df63bc536371','1487412947147-5cebf100ffc2','1544161515-4ab6ce6db874'].map(pic),
+  // [الاسم، الوصف، السعر، رقم الصورة]
   services: [
-    [['العناية بالبشرة', 'Facial care'], ['تنظيف عميق وقناع مناسب لبشرتكِ.', 'Deep cleansing and a mask for your skin.'], '$45'],
-    [['تصميم الشعر', 'Hair design'], ['قص وصبغة وتسريح.', 'Cut, colour and styling.'], '$35'],
-    [['مكياج العرائس', 'Bridal makeup'], ['إطلالة ثابتة ليومكِ الكبير.', 'A long-wearing look for your day.'], '$150'],
-    [['الأظافر', 'Nails'], ['مانيكير وباديكير.', 'Manicure and pedicure.'], '$20'],
-    [['المساج', 'Massage'], ['ساعة من الاسترخاء.', 'An hour of calm.'], '$40'],
-    [['الرموش والحواجب', 'Lashes and brows'], ['تحديد ورفع وصبغ.', 'Shaping, lifting and tinting.'], '']
+    [['تصميم الشعر','Hair design'], ['قص وصبغة وتسريح.','Cut, colour and styling.'], '$35', 1],
+    [['العناية بالبشرة','Facial care'], ['تنظيف عميق وقناع مناسب.','Deep cleansing and mask.'], '$45', 2],
+    [['الأظافر','Nails'], ['مانيكير وباديكير.','Manicure and pedicure.'], '$20', 3],
+    [['مكياج العرائس','Bridal makeup'], ['إطلالة ثابتة ليومكِ.','A look that lasts.'], '$150', 4],
+    [['المساج','Massage'], ['ساعة من الاسترخاء.','An hour of calm.'], '$40', 5]
   ],
   reviews: [ // نماذج: استبدلها بآراء حقيقية
-    ['رأي تجريبي: خدمة راقية ونظافة ممتازة.', 'Sample review: refined and spotless.'],
-    ['رأي تجريبي: بقي المكياج ثابتاً طوال السهرة.', 'Sample review: the makeup lasted all night.']
+    ['رأي تجريبي: خدمة راقية ونظافة ممتازة.','Sample review: refined and spotless.'],
+    ['رأي تجريبي: بقي المكياج ثابتاً طوال السهرة.','Sample review: makeup lasted all night.']
   ],
   phone: '+961 70 000 000',
   whatsapp: '96170000000',
-  address: ['الشارع الرئيسي، بيروت، لبنان', 'Main Street, Beirut, Lebanon'],
+  address: ['الشارع الرئيسي، بيروت، لبنان','Main Street, Beirut, Lebanon'],
   social: { Instagram: 'https://instagram.com/', Facebook: 'https://facebook.com/', TikTok: 'https://tiktok.com/' }
 };
-const T = {
-  home:['الرئيسية','Home'], about:['من نحن','About'], services:['خدماتنا','Services'], gallery:['المعرض','Gallery'], reviews:['آراء العملاء','Reviews'], contact:['تواصل معنا','Contact'],
-  book:['احجزي عبر واتساب','Book on WhatsApp'], tour:['ادخلي المركز','Enter the center'], cinema:['مشهد سينمائي','Cinematic'], walk:['جولة 3D','3D walk'], around:['نظرة 360°','360° view'], video:['الفيديو','Video'], close:['إغلاق','Close'], map:['الموقع على الخريطة','Open map']
-};
+const T = { home:['الرئيسية','Home'], about:['من نحن','About'], services:['خدماتنا','Services'], gallery:['المعرض','Gallery'], reviews:['آراء العملاء','Reviews'], contact:['تواصل معنا','Contact'], book:['احجزي الآن','Book now'], enter:['▶ ادخلي المركز','▶ Enter the center'], skip:['تخطّي','Skip'], map:['الخريطة','Map'], close:['إغلاق','Close'], welcome:['أهلاً بكِ','Welcome'] };
 
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-let i = 0;
+let i = 0, timers = [];
 try { i = +localStorage.getItem('lang') || 0; } catch (e) {}
-const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
-for (const k in CONFIG.colors) document.documentElement.style.setProperty('--' + k, CONFIG.colors[k]);
+const wa = m => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
 
 function render() {
   document.documentElement.lang = i ? 'en' : 'ar';
@@ -173,234 +154,111 @@ function render() {
   $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][i]);
   $$('[data-c]').forEach(e => e.textContent = CONFIG[e.dataset.c][i]);
   $('#nav').innerHTML = $('#foot').innerHTML = ['home','about','services','gallery','reviews','contact'].map(k => `<a href="#${k}">${T[k][i]}</a>`).join('');
-  $('#cards').innerHTML = CONFIG.services.map(([n, d, p]) => `<article class="card"><h3>${n[i]}</h3><p>${d[i]}</p><div class="row"><bdi>${p}</bdi><a class="btn" target="_blank" href="${wa(T.book[i] + ': ' + n[i])}">${T.book[i]}</a></div></article>`).join('');
-  $('#grid').innerHTML = CONFIG.places.map((p, n) => `<button data-open="cinema" data-n="${n}"><img src="${p.src}" alt="${p.name[i]}" loading="lazy"></button>`).join('');
-  $('#quotes').innerHTML = CONFIG.reviews.map(r => `<blockquote class="card">${r[i]}</blockquote>`).join('');
+  $('#cards').innerHTML = CONFIG.services.map(([n, d, p, k]) => `<article class="card"><img src="${CONFIG.photos[k]}" alt="${n[i]}" loading="lazy"><div><h3>${n[i]}</h3><p>${d[i]}</p><bdi>${p}</bdi><a class="btn" target="_blank" href="${wa(T.book[i] + ': ' + n[i])}">${T.book[i]}</a></div></article>`).join('');
+  $('#mosaic').innerHTML = CONFIG.photos.map(src => `<button><img src="${src}" alt="" loading="lazy"></button>`).join('');
+  $('#quotes').innerHTML = CONFIG.reviews.map(r => `<blockquote>★★★★★<br>${r[i]}</blockquote>`).join('');
   $$('.wa').forEach(a => a.href = wa(T.book[i]));
-  $$('.tel').forEach(a => { a.textContent = CONFIG.phone; a.href = 'tel:' + CONFIG.phone.replace(/\s/g, ''); });
   $$('.social').forEach(e => e.innerHTML = Object.entries(CONFIG.social).map(([n, u]) => `<a href="${u}" target="_blank">${n}</a>`).join(''));
-  $('.map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.address[1]);
-  $$('.video').forEach(b => b.hidden = !CONFIG.video);
+  $('#tel').textContent = CONFIG.phone;
+  $('#tel').href = 'tel:' + CONFIG.phone.replace(/\s/g, '');
+  $('#map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.address[1]);
   $('#lang').textContent = i ? 'عربي' : 'EN';
 }
+
+/* ===== مشهد الدخول ===== */
+const intro = $('#intro');
+function end() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  intro.style.opacity = 0;
+  document.body.style.overflow = '';
+  timers.push(setTimeout(() => { intro.hidden = true; intro.innerHTML = ''; }, 1000));
+}
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+function shot(k, caption) {
+  const img = new Image();
+  img.src = CONFIG.photos[k];
+  img.alt = '';
+  $('#shots').append(img);
+  img.animate([{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, offset: .25 }, { opacity: 1, transform: 'scale(1.3)' }], { duration: 3600, fill: 'forwards' });
+  $('#caption').textContent = caption;
+}
+function scene() {
+  intro.innerHTML = `<div id="shots"></div><div id="gate"><h3>${CONFIG.name[i]}</h3><div id="doorway"><div class="door"></div><div class="door"></div></div></div><div id="caption"></div><button class="btn" id="skip">${T.skip[i]}</button>`;
+  $('#skip').onclick = end;
+  shot(0, '');
+  later(() => $('#gate').classList.add('go'), 900);
+  CONFIG.services.slice(0, 4).forEach(([n, , , k], x) => later(() => shot(k, n[i]), 4300 + x * 2300));
+  later(() => shot(0, T.welcome[i]), 13500);
+  later(end, 16000);
+}
+function play() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  intro.hidden = false;
+  intro.style.opacity = 1;
+  document.body.style.overflow = 'hidden';
+  if (!CONFIG.video) return scene();
+  intro.innerHTML = `<video src="${CONFIG.video}" muted autoplay playsinline></video><button class="btn" id="skip">${T.skip[i]}</button>`;
+  $('#skip').onclick = end;
+  intro.firstChild.onended = end;
+  intro.firstChild.onerror = scene;
+}
+
 $('#lang').onclick = () => { i = 1 - i; try { localStorage.setItem('lang', i); } catch (e) {} render(); };
 $('#menu').onclick = () => $('#nav').classList.toggle('open');
 $('#nav').onclick = () => $('#nav').classList.remove('open');
-$('#aboutImg').src = CONFIG.places[0].src;
+$('#replay').onclick = play;
+$('#mosaic').onclick = e => {
+  const b = e.target.closest('button');
+  if (b) { $('#box img').src = b.firstChild.src; $('#box').showModal(); }
+};
+addEventListener('keydown', e => { if (e.key === 'Escape' && !intro.hidden) end(); });
+$('#bg').style.backgroundImage = `url("${CONFIG.photos[0]}")`;
 $('#year').textContent = new Date().getFullYear();
 render();
+play();
 
-/* ===== العارض: سينمائي، جولة 3D، 360، فيديو ===== */
-const lib = () => import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-const stage = $('#stage'), viewer = $('#viewer');
-let timer, renderer, run = 0;
-
-function stop() {
-  run++;
-  clearInterval(timer);
-  renderer?.setAnimationLoop(null);
-  stage.onpointerdown = stage.onpointermove = stage.onpointerup = stage.onclick = null;
-  stage.innerHTML = '';
-}
-function open(mode, start = 0) {
-  stop();
-  if (!viewer.open) viewer.showModal();
-  if (mode === 'video') stage.innerHTML = `<video src="${CONFIG.video}" controls autoplay muted playsinline></video>`;
-  else if (mode === 'cinema') cinema(start);
-  else space(mode, run).catch(() => cinema(0));
-}
-function cinema(n) {
-  stop();
-  const slides = [...CONFIG.places];
-  if (CONFIG.facade) slides.unshift({ src: CONFIG.facade, name: CONFIG.name });
-  if (CONFIG.facade && n) n++;
-  const show = () => {
-    const s = slides[n++ % slides.length];
-    stage.innerHTML = `<img src="${s.src}" alt=""><div id="caption">${s.name[i]}</div>`;
-    stage.firstChild.animate([{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, offset: .2 }, { opacity: 1, transform: 'scale(1.2)' }], { duration: 5000, fill: 'forwards' });
-  };
-  const play = () => { clearInterval(timer); show(); timer = setInterval(show, 5000); };
-  stage.onclick = play;
-  play();
-}
-
-async function space(mode, id) {
-  const THREE = await lib();
-  if (id !== run) return;
-  renderer ||= new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  stage.append(renderer.domElement);
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(65, 1, .1, 80);
-  const flat = color => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
-  const gold = flat(CONFIG.colors.gold), dark = flat('#191512');
-  const add = (geo, mat, x, y, z, parent = scene) => {
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(x, y, z);
-    parent.add(mesh);
-    return mesh;
-  };
-  const plane = (w, h, mat, x, y, z, p) => add(new THREE.PlaneGeometry(w, h), mat, x, y, z, p);
-  const photo = src => {
-    const mat = flat('#2b2214');
-    new THREE.TextureLoader().load(src, map => {
-      map.colorSpace = THREE.SRGBColorSpace;
-      mat.map = map; mat.color.set('#ffffff'); mat.needsUpdate = true;
-    });
-    return mat;
-  };
-  const framed = (src, w, x, y, z, turn) => {
-    const g = new THREE.Group();
-    g.position.set(x, y, z);
-    g.rotation.y = turn;
-    scene.add(g);
-    plane(w + .12, w * .7 + .12, gold, 0, 0, 0, g);
-    plane(w, w * .7, photo(src), 0, 0, .02, g);
-  };
-  const places = CONFIG.places, length = Math.ceil(places.length / 2) * 4.6 + 4;
-  let doors = [], front, began = null, yaw = 0, last = null;
-
-  if (mode === 'walk') {
-    plane(8, length, flat('#241d15'), 0, 0, -length / 2).rotation.x = -Math.PI / 2;
-    plane(8, length, dark, 0, 5, -length / 2).rotation.x = Math.PI / 2;
-    [-4, 4].forEach(x => plane(length, 5, dark, x, 2.5, -length / 2).rotation.y = Math.PI / 2);
-    plane(8, 5, dark, 0, 2.5, -length);
-    framed(places[0].src, 5, 0, 2.4, -length + .1, 0);
-    places.forEach((p, k) => {
-      const side = k % 2 ? 1 : -1;
-      framed(p.src, 4, side * 3.9, 2.2, -4 - Math.floor(k / 2) * 4.6, -side * Math.PI / 2);
-    });
-    for (let z = -2; z > -length; z -= 3) {
-      plane(7.8, .06, gold, 0, .01, z).rotation.x = -Math.PI / 2;
-      plane(3, .15, flat('#fff0cc'), 0, 4.98, z).rotation.x = Math.PI / 2;
-    }
-    [-3.25, 3.25].forEach(x => plane(3.5, 5, dark, x, 2.5, 0));
-    plane(3, 1.6, dark, 0, 4.2, 0);
-    doors = [-1, 1].map(s => {
-      const hinge = new THREE.Group();
-      hinge.position.x = s * 1.5;
-      scene.add(hinge);
-      plane(1.48, 3.4, flat('#2b2214'), -s * .75, 1.7, 0, hinge);
-      plane(.06, .8, gold, -s * 1.32, 1.6, .02, hinge);
-      return hinge;
-    });
-    const sign = document.createElement('canvas');
-    sign.width = 1024; sign.height = 192;
-    const c = sign.getContext('2d');
-    c.fillStyle = CONFIG.colors.light;
-    c.font = '600 90px serif';
-    c.textAlign = 'center';
-    c.fillText(CONFIG.name[i], 512, 125, 980);
-    const text = flat('#ffffff');
-    text.map = new THREE.CanvasTexture(sign);
-    text.transparent = true;
-    plane(5, .94, text, 0, 4.2, .05);
-    if (CONFIG.facade) {
-      const mat = photo(CONFIG.facade);
-      mat.transparent = true;
-      front = plane(8, 5.6, mat, 0, 2.5, .3);
-    }
-    const enter = document.createElement('button');
-    enter.id = 'enter';
-    enter.className = 'btn solid';
-    enter.textContent = T.tour[i];
-    enter.onclick = () => { began = performance.now(); enter.remove(); };
-    stage.append(enter);
-  } else if (CONFIG.pano) {
-    add(new THREE.SphereGeometry(20, 60, 40), photo(CONFIG.pano), 0, 2, 0).scale.x = -1;
-  } else {
-    places.forEach((p, k) => {
-      const a = k / places.length * Math.PI * 2;
-      framed(p.src, 33 / places.length, Math.sin(a) * 6, 2, -Math.cos(a) * 6, -a);
-    });
-  }
-
-  stage.onpointerdown = e => last = e.clientX;
-  stage.onpointermove = e => { if (last !== null) { yaw -= (e.clientX - last) * .005; last = e.clientX; } };
-  stage.onpointerup = () => last = null;
-
-  renderer.setAnimationLoop(now => {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.fov = w < h ? 80 : 62;
-    camera.updateProjectionMatrix();
-    const p = began === null ? 0 : Math.min(Math.max(now - began, 0) / 16000, 1);
-    const z = mode === 'walk' ? 8 - p * (length + 1) : 0;
-    doors.forEach((d, k) => d.rotation.y = (k ? -1 : 1) * Math.min(p * 8, 1.7));
-    if (front) { front.material.opacity = Math.max(1 - p * 7, 0); front.visible = p < .15; }
-    const sway = mode === 'walk' && p > .3 && p < .95 ? Math.sin((p - .3) / .65 * Math.PI * 6) * .8 : 0;
-    const angle = yaw + sway + (mode === 'around' && last === null ? now * .00008 : 0);
-    camera.position.set(0, 2, z);
-    camera.lookAt(Math.sin(angle), 2, z - Math.cos(angle));
-    renderer.render(scene, camera);
-  });
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-open]');
-  if (b) open(b.dataset.open, +b.dataset.n || 0);
-});
-$('#close').onclick = () => viewer.close();
-viewer.addEventListener('close', stop);
-
-/* ===== مجسّم الواجهة الرئيسية: لوتس وجوهرة وحلقات ===== */
-async function hero() {
-  const THREE = await lib();
-  const canvas = $('#hero');
+/* ===== مجسّم ذهبي ثلاثي الأبعاد ===== */
+(async () => {
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const canvas = $('#gem');
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 50);
-  const studio = new THREE.Scene();
-  studio.background = new THREE.Color('#2a1f10');
-  [[-5,4,3], [6,1,2], [0,7,0]].forEach(p => {
-    const light = new THREE.Mesh(new THREE.SphereGeometry(2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff0cc').multiplyScalar(5) }));
-    light.position.set(...p);
-    studio.add(light);
+  const world = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 50), studio = new THREE.Scene();
+  studio.background = new THREE.Color('#33260f');
+  [[-5,4,3], [6,0,2], [0,6,-2]].forEach(p => {
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff0cc').multiplyScalar(5) }));
+    lamp.position.set(...p);
+    studio.add(lamp);
   });
-  scene.environment = new THREE.PMREMGenerator(r).fromScene(studio, .04).texture;
-  const metal = new THREE.MeshStandardMaterial({ color: CONFIG.colors.gold, metalness: 1, roughness: .18 });
+  world.environment = new THREE.PMREMGenerator(r).fromScene(studio, .04).texture;
+  const gold = new THREE.MeshStandardMaterial({ color: '#d4af63', metalness: 1, roughness: .15, flatShading: true });
   const art = new THREE.Group();
-  scene.add(art);
-  const petal = new THREE.SphereGeometry(1, 24, 16);
-  [[6,.35], [8,.8], [10,1.25]].forEach(([count, tilt]) => {
-    for (let n = 0; n < count; n++) {
-      const pivot = new THREE.Group(), mesh = new THREE.Mesh(petal, metal);
-      pivot.rotation.set(tilt, n / count * Math.PI * 2, 0, 'YXZ');
-      pivot.position.y = -.8;
-      mesh.scale.set(.27, .75, .045);
-      mesh.position.y = .72;
-      pivot.add(mesh);
-      art.add(pivot);
-    }
-  });
-  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.45), metal);
-  art.add(gem);
-  const rings = [1.2, 1.9].map(tilt => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.9, .025, 12, 120), metal);
-    ring.rotation.x = tilt;
+  world.add(art);
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.85), gold);
+  art.add(core);
+  const rings = [1.4, 1.75, 2.1].map(size => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(size, .035, 12, 140), gold);
+    const pearl = new THREE.Mesh(new THREE.SphereGeometry(.12, 20, 14), gold);
+    pearl.position.x = size;
+    ring.add(pearl);
     art.add(ring);
     return ring;
   });
-  let mx = 0, drag = 0;
-  addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse') mx = e.clientX / innerWidth - .5;
-    else if (e.target === canvas) drag += e.movementX * .01;
-  });
+  let mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
   r.setAnimationLoop(t => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (viewer.open || canvas.getBoundingClientRect().bottom < 0) return;
-    r.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.position.set(0, 1.4, Math.max(7, 6.4 / camera.aspect));
-    camera.lookAt(0, 0, 0);
-    camera.updateProjectionMatrix();
-    art.rotation.y = t * .0002 + mx + drag;
-    gem.position.y = .9 + Math.sin(t * .0015) * .1;
-    gem.rotation.y = t * .001;
-    rings.forEach((ring, k) => ring.rotation.y = Math.sin(t * .0004 + k * 2) * .6);
-    r.render(scene, camera);
+    r.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    cam.aspect = canvas.clientWidth / canvas.clientHeight;
+    cam.position.z = Math.max(6.5, 6 / cam.aspect);
+    cam.updateProjectionMatrix();
+    art.rotation.set(my * .6, mx, 0);
+    core.rotation.y = t * .0005;
+    rings.forEach((ring, k) => ring.rotation.set(t * .0003 * (k + 1) + k, t * .00025 + k * 2, t * .0004));
+    r.render(world, cam);
   });
-}
-hero().catch(() => $('#hero').hidden = true);
+})().catch(() => $('#gem').hidden = true);
 </script>
 </body>
 </html>
