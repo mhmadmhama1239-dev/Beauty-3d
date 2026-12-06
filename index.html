@@ -4,261 +4,310 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beauty Center</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@300;500&family=El+Messiri:wght@600&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
 <style>
-:root{--g:#c9a45c;--l:#f3dfab;--line:#c9a45c40;--h:'Cormorant Garamond',serif;--b:'Jost',sans-serif}
-[dir=rtl]{--h:'El Messiri',serif;--b:'Tajawal',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:#080706;color:#eee8dc;font:300 1.05rem/1.8 var(--b);overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{background:#0b0908;color:#f1eadd;font:300 1.05rem/1.8 Tajawal,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,.brand{font-family:var(--h);color:var(--l);line-height:1.3}
-h1{font-size:clamp(2.8rem,8vw,5.6rem)}
-h2{font-size:clamp(2.1rem,5vw,3.3rem);text-align:center;margin-bottom:40px}
-h2::after{content:'';display:block;width:70px;height:1px;background:var(--g);margin:14px auto 0}
-header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:linear-gradient(#000e,#0009);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.brand{font-size:1.2rem}
-nav{display:flex;gap:24px}
-#menu{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--g);border-radius:40px;transition:.3s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px #c9a45c40}
-.solid{background:linear-gradient(110deg,#a8833d,#f3dfab,#c9a45c);color:#171006;font-weight:500}
-.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
-#home{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 6vw 40px;overflow:hidden}
-#bg{position:absolute;inset:0;background:center/cover;opacity:.3;animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{to{transform:scale(1.15)}}
-#home::after{content:'';position:absolute;inset:0;background:radial-gradient(transparent,#080706 85%);pointer-events:none}
-.hero{position:relative;z-index:1}
-#gem{width:min(90vw,520px);height:34svh;display:block;margin:auto}
-section.s{max-width:1200px;margin:auto;padding:90px 6vw}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
-.card{border:1px solid var(--line);background:#12100d;border-radius:180px 180px 8px 8px;overflow:hidden;text-align:center;transition:.4s}
-.card:hover{border-color:var(--g);transform:translateY(-8px)}
-.card img{width:100%;height:260px;object-fit:cover;display:block}
-.card div{padding:22px}
-.card bdi{display:block;color:var(--g);font-size:1.4rem;margin:8px}
-#mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:10px}
-#mosaic button{overflow:hidden;border:1px solid var(--line)}
-#mosaic button:first-child{grid-area:span 2/span 2}
-#mosaic img{width:100%;height:100%;object-fit:cover;transition:.8s}
-#mosaic button:hover img{transform:scale(1.1)}
-blockquote{border:1px solid var(--line);padding:34px;text-align:center;font:600 1.35rem var(--h)}
-.center{text-align:center}
-footer{text-align:center;padding:40px 6vw 90px;border-top:1px solid var(--line)}
-#float{position:fixed;bottom:18px;inset-inline-end:18px;z-index:8}
-#intro{position:fixed;inset:0;z-index:99;background:#000;overflow:hidden;transition:opacity 1s}
-#shots img,#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:transform 2.6s 1.4s ease-in,opacity 1s 3s}
-#gate h3{position:relative;z-index:2;font-size:clamp(1.8rem,7vw,3rem)}
-#doorway{display:flex;width:min(72vw,360px);height:min(60svh,540px);border:3px solid var(--g);border-radius:200px 200px 0 0;box-shadow:0 0 0 200vmax #0d0a07,0 0 60px #c9a45c80;perspective:900px;overflow:hidden}
-.door{flex:1;background:linear-gradient(120deg,#2d2314,#0f0c08 70%);border:1px solid var(--g);box-shadow:inset 0 0 0 14px #17120b,inset 0 0 0 15px var(--g);transition:transform 2.2s .5s ease-in-out;transform-origin:left}
-.door:last-child{transform-origin:right}
-.go .door:first-child{transform:rotateY(105deg)}
-.go .door:last-child{transform:rotateY(-105deg)}
-#gate.go{transform:scale(4);opacity:0}
-#caption{position:absolute;bottom:13%;width:100%;text-align:center;font:600 2.2rem var(--h);text-shadow:0 3px 14px #000;z-index:3}
-#skip{position:absolute;top:18px;inset-inline-end:18px;z-index:4;background:#0009}
-#box{margin:auto;max-width:94vw;background:#000;border:1px solid var(--g)}
-#box img{display:block;max-width:100%;max-height:85svh}
-#box::backdrop{background:#000e}
-[hidden]{display:none!important}
-@media(max-width:800px){
-#menu{display:inline-flex}
-nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;padding:16px 6vw;background:#0b0907}
-nav.open{display:flex}
-#mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
-.brand{font-size:1rem}
-}
+h1,h2,h3{font-family:'El Messiri',serif;color:#f3dfab;line-height:1.4}
+h2{font-size:2.3rem;text-align:center;margin-bottom:30px}
+#tour{position:relative;height:100svh;background:center/cover;overflow:hidden}
+#c{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+header{position:absolute;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;background:linear-gradient(#000c,transparent)}
+header nav{display:flex;gap:16px;align-items:center}
+.pill{padding:6px 16px;border:1px solid #c9a45c;border-radius:30px;background:#0009;white-space:nowrap}
+.on,.gold{background:linear-gradient(110deg,#a8833d,#f3dfab,#c9a45c);color:#171006;font-weight:500}
+.bottom{position:absolute;bottom:0;width:100%;padding:60px 12px 76px;text-align:center;background:linear-gradient(transparent,#000d);pointer-events:none}
+#title{font-size:clamp(1.8rem,6vw,3.4rem)}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:10px;justify-content:safe center;pointer-events:auto}
+#book{position:fixed;bottom:16px;left:50%;translate:-50%;z-index:9;padding:12px 34px;box-shadow:0 8px 30px #000}
+section.s{max-width:1200px;margin:auto;padding:70px 5vw}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{position:relative;display:flex;align-items:flex-end;height:380px;border-radius:22px;overflow:hidden;border:1px solid #c9a45c50;background:#1b1610}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.8s}
+.card:hover img{transform:scale(1.1)}
+.card div{position:relative;width:100%;padding:60px 20px 20px;background:linear-gradient(transparent,#000e)}
+#photos{columns:3 220px;gap:12px}
+#photos img{width:100%;margin-bottom:12px;border-radius:16px;display:block}
+footer{text-align:center;padding:40px 5vw 100px;border-top:1px solid #c9a45c40}
+@media(max-width:700px){header nav a{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="#home" data-c="name"></a>
-  <nav id="nav"></nav>
-  <div><button class="btn" id="lang"></button> <button class="btn" id="menu">☰</button></div>
-</header>
-<main>
-  <section id="home">
-    <div id="bg"></div>
-    <div class="hero">
-      <canvas id="gem"></canvas>
-      <h1 data-c="headline"></h1>
-      <p data-c="intro"></p>
-      <div class="row">
-        <a class="btn solid wa" data-t="book" target="_blank"></a>
-        <button class="btn" id="replay" data-t="enter"></button>
-      </div>
-    </div>
-  </section>
-  <section class="s center" id="about"><h2 data-t="about"></h2><p data-c="about"></p></section>
-  <section class="s" id="services"><h2 data-t="services"></h2><div class="grid" id="cards"></div></section>
-  <section class="s" id="gallery"><h2 data-t="gallery"></h2><div id="mosaic"></div></section>
-  <section class="s" id="reviews"><h2 data-t="reviews"></h2><div class="grid" id="quotes"></div></section>
-  <section class="s center" id="contact">
-    <h2 data-t="contact"></h2>
-    <p data-c="address"></p>
-    <a id="tel" dir="ltr"></a>
-    <div class="row"><a class="btn solid wa" data-t="book" target="_blank"></a><a class="btn" id="map" data-t="map" target="_blank"></a></div>
-    <div class="row social"></div>
-  </section>
-</main>
-<footer>
-  <h3 data-c="name"></h3>
-  <div class="row" id="foot"></div>
-  <div class="row social"></div>
-  <p>© <span id="year"></span> <span data-c="name"></span></p>
-</footer>
-<a class="btn solid wa" id="float" target="_blank">WhatsApp</a>
-<dialog id="box"><img alt=""><form method="dialog"><button class="btn" data-t="close"></button></form></dialog>
-<div id="intro" hidden></div>
+<div id="tour">
+  <canvas id="c"></canvas>
+  <header>
+    <h3 id="name"></h3>
+    <nav id="nav"></nav>
+  </header>
+  <div class="bottom">
+    <h1 id="title"></h1>
+    <p id="hint"></p>
+    <div id="chips"></div>
+  </div>
+</div>
+<section class="s" id="services"><h2></h2><div class="grid" id="cards"></div></section>
+<section class="s" id="gallery"><h2></h2><div id="photos"></div></section>
+<footer id="contact"></footer>
+<a id="book" class="pill gold" target="_blank"></a>
 
 <script>
-/* ===== معلومات المركز: عدّل هنا. النصوص [عربي, English] ===== */
-const pic = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=75`;
+/* ===== عدّل معلومات المركز هنا. النصوص [عربي, English] ===== */
+const pic = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=75`;
 const CONFIG = {
   name: ['بيوتي سنتر', 'Beauty Center'],
-  headline: ['جمالكِ يستحق الذهب', 'Your beauty deserves gold'],
-  intro: ['تجربة عناية فاخرة للبشرة والشعر والمكياج.', 'A luxury experience for skin, hair and makeup.'],
-  about: ['نُبرز جمالكِ باهتمام متأنٍّ، في مكان هادئ صُمّم لراحتكِ.', 'We bring out your beauty with unhurried care, in a calm space made for you.'],
-  video: '', // ضع اسم فيديو حقيقي مثل 'enter.mp4' ليحل محل المشهد المتحرك
-  photos: ['1560066984-138dadb4c035','1522337360788-8b13dee7a37e','1570172619644-dfd03ed5d881','1604654894610-df63bc536371','1487412947147-5cebf100ffc2','1544161515-4ab6ce6db874'].map(pic),
-  // [الاسم، الوصف، السعر، رقم الصورة]
-  services: [
-    [['تصميم الشعر','Hair design'], ['قص وصبغة وتسريح.','Cut, colour and styling.'], '$35', 1],
-    [['العناية بالبشرة','Facial care'], ['تنظيف عميق وقناع مناسب.','Deep cleansing and mask.'], '$45', 2],
-    [['الأظافر','Nails'], ['مانيكير وباديكير.','Manicure and pedicure.'], '$20', 3],
-    [['مكياج العرائس','Bridal makeup'], ['إطلالة ثابتة ليومكِ.','A look that lasts.'], '$150', 4],
-    [['المساج','Massage'], ['ساعة من الاسترخاء.','An hour of calm.'], '$40', 5]
-  ],
-  reviews: [ // نماذج: استبدلها بآراء حقيقية
-    ['رأي تجريبي: خدمة راقية ونظافة ممتازة.','Sample review: refined and spotless.'],
-    ['رأي تجريبي: بقي المكياج ثابتاً طوال السهرة.','Sample review: makeup lasted all night.']
-  ],
-  phone: '+961 70 000 000',
   whatsapp: '96170000000',
-  address: ['الشارع الرئيسي، بيروت، لبنان','Main Street, Beirut, Lebanon'],
-  social: { Instagram: 'https://instagram.com/', Facebook: 'https://facebook.com/', TikTok: 'https://tiktok.com/' }
+  phone: '+961 70 000 000',
+  address: ['الشارع الرئيسي، بيروت', 'Main Street, Beirut'],
+  instagram: 'https://instagram.com/',
+  // [الاسم، الوصف، السعر، الصورة]
+  rooms: [
+    [['الاستقبال','Reception'], ['ضيافة وراحة منذ اللحظة الأولى.','Welcomed from the first moment.'], '', pic('1560066984-138dadb4c035')],
+    [['ركن الشعر','Hair studio'], ['قص وصبغة وتسريح.','Cut, colour and styling.'], '$35', pic('1562322140-8baeececf3df')],
+    [['العناية بالبشرة','Skin care'], ['تنظيف عميق وأقنعة.','Deep cleansing and masks.'], '$45', pic('1570172619644-dfd03ed5d881')],
+    [['الأظافر','Nail bar'], ['مانيكير وباديكير.','Manicure and pedicure.'], '$20', pic('1604654894610-df63bc536371')],
+    [['المكياج','Makeup'], ['مكياج سهرات وعرائس.','Evening and bridal looks.'], '$60', pic('1487412947147-5cebf100ffc2')],
+    [['المساج','Spa'], ['استرخاء بالزيوت الدافئة.','Warm oil relaxation.'], '$40', pic('1544161515-4ab6ce6db874')]
+  ],
+  extra: ['1521590832167-7bcbfaa6381f','1600948836101-f9ffda59d250','1633681926022-84c23e8cb2d6','1522337360788-8b13dee7a37e','1540555700478-4be289fbecef','1519014816548-bf5fe059798b'].map(pic)
 };
-const T = { home:['الرئيسية','Home'], about:['من نحن','About'], services:['خدماتنا','Services'], gallery:['المعرض','Gallery'], reviews:['آراء العملاء','Reviews'], contact:['تواصل معنا','Contact'], book:['احجزي الآن','Book now'], enter:['▶ ادخلي المركز','▶ Enter the center'], skip:['تخطّي','Skip'], map:['الخريطة','Map'], close:['إغلاق','Close'], welcome:['أهلاً بكِ','Welcome'] };
+const T = { services:['خدماتنا','Services'], gallery:['من داخل المركز','Inside the center'], contact:['تواصلي معنا','Contact'], book:['احجزي موعدك','Book now'], hint:['اسحبي للالتفاف 360° ومرّري للأسفل','Drag to look 360°, scroll for more'], welcome:['أهلاً بكِ','Welcome'] };
 
-const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-let i = 0, timers = [];
-try { i = +localStorage.getItem('lang') || 0; } catch (e) {}
+const $ = s => document.querySelector(s);
+let i = 0, stop = 0, since = 0, yaw = 0;
 const wa = m => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+const title = () => $('#title').textContent = stop ? CONFIG.rooms[stop - 1][0][i] : `${T.welcome[i]} · ${CONFIG.name[i]}`;
+function mark() {
+  title();
+  [...$('#chips').children].forEach((b, k) => b.classList.toggle('on', k === stop - 1));
+}
+function go(n) { stop = n; since = 0; yaw = 0; mark(); }
 
 function render() {
   document.documentElement.lang = i ? 'en' : 'ar';
   document.documentElement.dir = i ? 'ltr' : 'rtl';
-  document.title = CONFIG.name[i];
-  $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][i]);
-  $$('[data-c]').forEach(e => e.textContent = CONFIG[e.dataset.c][i]);
-  $('#nav').innerHTML = $('#foot').innerHTML = ['home','about','services','gallery','reviews','contact'].map(k => `<a href="#${k}">${T[k][i]}</a>`).join('');
-  $('#cards').innerHTML = CONFIG.services.map(([n, d, p, k]) => `<article class="card"><img src="${CONFIG.photos[k]}" alt="${n[i]}" loading="lazy"><div><h3>${n[i]}</h3><p>${d[i]}</p><bdi>${p}</bdi><a class="btn" target="_blank" href="${wa(T.book[i] + ': ' + n[i])}">${T.book[i]}</a></div></article>`).join('');
-  $('#mosaic').innerHTML = CONFIG.photos.map(src => `<button><img src="${src}" alt="" loading="lazy"></button>`).join('');
-  $('#quotes').innerHTML = CONFIG.reviews.map(r => `<blockquote>★★★★★<br>${r[i]}</blockquote>`).join('');
-  $$('.wa').forEach(a => a.href = wa(T.book[i]));
-  $$('.social').forEach(e => e.innerHTML = Object.entries(CONFIG.social).map(([n, u]) => `<a href="${u}" target="_blank">${n}</a>`).join(''));
-  $('#tel').textContent = CONFIG.phone;
-  $('#tel').href = 'tel:' + CONFIG.phone.replace(/\s/g, '');
-  $('#map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.address[1]);
-  $('#lang').textContent = i ? 'عربي' : 'EN';
+  document.title = $('#name').textContent = CONFIG.name[i];
+  $('#nav').innerHTML = ['services','gallery','contact'].map(k => `<a href="#${k}">${T[k][i]}</a>`).join('') + `<button class="pill" id="lang">${i ? 'عربي' : 'EN'}</button>`;
+  $('#lang').onclick = () => { i = 1 - i; render(); };
+  $('#hint').textContent = T.hint[i];
+  $('#chips').innerHTML = CONFIG.rooms.map(r => `<button class="pill">${r[0][i]}</button>`).join('');
+  $('#services h2').textContent = T.services[i];
+  $('#gallery h2').textContent = T.gallery[i];
+  $('#cards').innerHTML = CONFIG.rooms.slice(1).map(([n, d, p, src]) => `<a class="card" target="_blank" href="${wa(T.book[i] + ': ' + n[i])}"><img src="${src}" alt="" onerror="this.remove()"><div><h3>${n[i]} <bdi>${p}</bdi></h3><p>${d[i]}</p><span class="pill">${T.book[i]}</span></div></a>`).join('');
+  $('#photos').innerHTML = CONFIG.extra.map(src => `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">`).join('');
+  $('#contact').innerHTML = `<h2>${T.contact[i]}</h2><p>${CONFIG.address[i]}</p><p><a dir="ltr" href="tel:${CONFIG.phone.replace(/\s/g, '')}">${CONFIG.phone}</a></p><p><a href="${CONFIG.instagram}" target="_blank">Instagram</a></p><p>© ${new Date().getFullYear()} ${CONFIG.name[i]}</p>`;
+  $('#book').textContent = T.book[i];
+  $('#book').href = wa(T.book[i]);
+  mark();
 }
-
-/* ===== مشهد الدخول ===== */
-const intro = $('#intro');
-function end() {
-  timers.forEach(clearTimeout);
-  timers = [];
-  intro.style.opacity = 0;
-  document.body.style.overflow = '';
-  timers.push(setTimeout(() => { intro.hidden = true; intro.innerHTML = ''; }, 1000));
-}
-const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-function shot(k, caption) {
-  const img = new Image();
-  img.src = CONFIG.photos[k];
-  img.alt = '';
-  $('#shots').append(img);
-  img.animate([{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, offset: .25 }, { opacity: 1, transform: 'scale(1.3)' }], { duration: 3600, fill: 'forwards' });
-  $('#caption').textContent = caption;
-}
-function scene() {
-  intro.innerHTML = `<div id="shots"></div><div id="gate"><h3>${CONFIG.name[i]}</h3><div id="doorway"><div class="door"></div><div class="door"></div></div></div><div id="caption"></div><button class="btn" id="skip">${T.skip[i]}</button>`;
-  $('#skip').onclick = end;
-  shot(0, '');
-  later(() => $('#gate').classList.add('go'), 900);
-  CONFIG.services.slice(0, 4).forEach(([n, , , k], x) => later(() => shot(k, n[i]), 4300 + x * 2300));
-  later(() => shot(0, T.welcome[i]), 13500);
-  later(end, 16000);
-}
-function play() {
-  timers.forEach(clearTimeout);
-  timers = [];
-  intro.hidden = false;
-  intro.style.opacity = 1;
-  document.body.style.overflow = 'hidden';
-  if (!CONFIG.video) return scene();
-  intro.innerHTML = `<video src="${CONFIG.video}" muted autoplay playsinline></video><button class="btn" id="skip">${T.skip[i]}</button>`;
-  $('#skip').onclick = end;
-  intro.firstChild.onended = end;
-  intro.firstChild.onerror = scene;
-}
-
-$('#lang').onclick = () => { i = 1 - i; try { localStorage.setItem('lang', i); } catch (e) {} render(); };
-$('#menu').onclick = () => $('#nav').classList.toggle('open');
-$('#nav').onclick = () => $('#nav').classList.remove('open');
-$('#replay').onclick = play;
-$('#mosaic').onclick = e => {
-  const b = e.target.closest('button');
-  if (b) { $('#box img').src = b.firstChild.src; $('#box').showModal(); }
+$('#chips').onclick = e => {
+  const k = [...$('#chips').children].indexOf(e.target);
+  if (k >= 0) go(k + 1);
 };
-addEventListener('keydown', e => { if (e.key === 'Escape' && !intro.hidden) end(); });
-$('#bg').style.backgroundImage = `url("${CONFIG.photos[0]}")`;
-$('#year').textContent = new Date().getFullYear();
+$('#tour').style.backgroundImage = `url("${CONFIG.rooms[0][3]}")`;
 render();
-play();
 
-/* ===== مجسّم ذهبي ثلاثي الأبعاد ===== */
 (async () => {
   const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-  const canvas = $('#gem');
-  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  const world = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 50), studio = new THREE.Scene();
-  studio.background = new THREE.Color('#33260f');
-  [[-5,4,3], [6,0,2], [0,6,-2]].forEach(p => {
-    const lamp = new THREE.Mesh(new THREE.SphereGeometry(2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff0cc').multiplyScalar(5) }));
+  const canvas = $('#c');
+  const R = new THREE.WebGLRenderer({ canvas, antialias: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  R.toneMapping = THREE.ACESFilmicToneMapping;
+  const W = new THREE.Scene(), cam = new THREE.PerspectiveCamera(65, 1, .1, 80);
+  W.background = new THREE.Color('#0d1020');
+
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color('#8a7760');
+  [[-5,4,3], [6,2,0], [0,7,-3]].forEach(p => {
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff1d0').multiplyScalar(3) }));
     lamp.position.set(...p);
     studio.add(lamp);
   });
-  world.environment = new THREE.PMREMGenerator(r).fromScene(studio, .04).texture;
-  const gold = new THREE.MeshStandardMaterial({ color: '#d4af63', metalness: 1, roughness: .15, flatShading: true });
-  const art = new THREE.Group();
-  world.add(art);
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.85), gold);
-  art.add(core);
-  const rings = [1.4, 1.75, 2.1].map(size => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(size, .035, 12, 140), gold);
-    const pearl = new THREE.Mesh(new THREE.SphereGeometry(.12, 20, 14), gold);
-    pearl.position.x = size;
-    ring.add(pearl);
-    art.add(ring);
-    return ring;
+  W.environment = new THREE.PMREMGenerator(R).fromScene(studio, .04).texture;
+
+  const M = (color, metalness = 0, roughness = .6) => new THREE.MeshStandardMaterial({ color, metalness, roughness, envMapIntensity: .6 });
+  const gold = M('#d1aa5c', 1, .25), cream = M('#d9cbb4'), white = M('#f4efe6'), black = M('#171412', .2, .35),
+        mirror = M('#cfd6da', 1, .04), leather = M('#6e2f3c', 0, .4), green = M('#2f5a35'), pink = M('#c4516a', .3, .2);
+  const glow = new THREE.MeshBasicMaterial({ color: '#fff2cf' });
+  const add = (geo, m, x, y, z, g = W) => {
+    const o = new THREE.Mesh(geo, m);
+    o.position.set(x, y, z);
+    g.add(o);
+    return o;
+  };
+  const box = (w, h, d, m, x, y, z, g) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, g);
+  const cyl = (r, h, m, x, y, z, g) => add(new THREE.CylinderGeometry(r, r, h, 24), m, x, y, z, g);
+  const ball = (r, m, x, y, z, g) => add(new THREE.SphereGeometry(r, 20, 14), m, x, y, z, g);
+
+  // الأرضية والجدران والسقف
+  box(12, .1, 36, M('#4a3527', .3, .22), 0, -.06, -10);
+  box(12, .1, 28, cream, 0, 5, -14);
+  [-6, 6].forEach(x => box(.2, 5, 28, cream, x, 2.5, -14));
+  box(12, 5, .2, M('#2a221b'), 0, 2.5, -28);
+  for (let z = -3; z > -27; z -= 5) {
+    box(3, .05, .5, glow, 0, 4.92, z);
+    const light = new THREE.PointLight('#ffe2b5', 28);
+    light.position.set(0, 4.3, z);
+    W.add(light);
+  }
+  W.add(new THREE.HemisphereLight('#fff4e2', '#3a2a1c', 1));
+
+  const plant = (x, z, g = W) => {
+    cyl(.25, .6, gold, x, .3, z, g);
+    for (let n = 0; n < 9; n++) ball(.22, green, x + Math.sin(n * 2.4) * .22, .75 + n * .09, z + Math.cos(n * 2.4) * .22, g);
+  };
+  const text = (value, w, x, y, z, g = W) => {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 192;
+    const p = c.getContext('2d');
+    p.fillStyle = '#f3dfab';
+    p.font = '600 100px serif';
+    p.textAlign = 'center';
+    p.fillText(value, 512, 130, 1000);
+    const map = new THREE.CanvasTexture(c);
+    map.colorSpace = THREE.SRGBColorSpace;
+    add(new THREE.PlaneGeometry(w, w * .1875), new THREE.MeshBasicMaterial({ map, transparent: true }), x, y, z, g);
+  };
+
+  // الواجهة الخارجية
+  const wall = M('#1c1713', .2, .4);
+  [-4, 4].forEach(x => {
+    box(4, 5, .3, wall, x, 2.5, 0);
+    box(2.6, 2.8, .05, M('#e8c98a', .6, .1), x, 1.8, .18);
+    box(.08, 2.8, .1, gold, x, 1.8, .22);
+    plant(x * .6, .8);
   });
-  let mx = 0, my = 0;
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-  r.setAnimationLoop(t => {
-    r.setSize(canvas.clientWidth, canvas.clientHeight, false);
-    cam.aspect = canvas.clientWidth / canvas.clientHeight;
-    cam.position.z = Math.max(6.5, 6 / cam.aspect);
+  box(4, 1.4, .3, wall, 0, 4.3, 0);
+  box(12, .15, .5, gold, 0, 5, .1);
+  text(CONFIG.name[0], 6, 0, 4.3, .2);
+  const doors = [-1, 1].map(s => {
+    const hinge = new THREE.Group();
+    hinge.position.x = s * 2;
+    W.add(hinge);
+    box(1.96, 3.55, .08, black, -s, 1.8, 0, hinge);
+    box(.07, 1.1, .15, gold, -s * 1.75, 1.7, .08, hinge);
+    return hinge;
+  });
+
+  const chair = (x, z, g) => {
+    cyl(.4, .08, gold, x, .05, z, g);
+    cyl(.07, .6, gold, x, .35, z, g);
+    box(.8, .18, .7, leather, x, .72, z, g);
+    box(.8, .95, .15, leather, x, 1.25, z + .35, g);
+    [-.45, .45].forEach(a => box(.1, .1, .65, gold, x + a, 1, z, g));
+  };
+  const mirrorUnit = g => {
+    box(1.7, 2, .08, gold, 0, 2, .05, g);
+    box(1.55, 1.85, .08, mirror, 0, 2, .08, g);
+    for (let n = 0; n < 6; n++) [-.95, .95].forEach(x => ball(.07, glow, x, 1.15 + n * .34, .12, g));
+    box(2.2, .1, .55, white, 0, .95, .3, g);
+    for (let n = 0; n < 6; n++) cyl(.06, .2 + (n % 3) * .08, n % 2 ? pink : gold, -.85 + n * .2, 1.15, .3, g);
+  };
+  const bed = g => {
+    box(2.4, .5, .9, black, 0, .35, 1.2, g);
+    box(2.45, .2, .95, white, 0, .7, 1.2, g);
+    box(.5, .15, .7, cream, -.9, .87, 1.2, g);
+    box(.8, .04, 1, leather, .5, .82, 1.2, g);
+  };
+  const equipment = [
+    g => { // الاستقبال
+      box(2.8, 1.1, .8, black, 0, .55, 1.2, g);
+      box(3, .08, .95, gold, 0, 1.14, 1.2, g);
+      box(.7, .45, .05, black, -.5, 1.42, 1.1, g);
+      [1.7, 2.3].forEach(y => {
+        box(2.6, .06, .35, gold, 0, y, .2, g);
+        for (let n = 0; n < 8; n++) cyl(.08, .3, n % 3 ? white : pink, -1.1 + n * .31, y + .18, .2, g);
+      });
+    },
+    g => { // الشعر
+      mirrorUnit(g);
+      chair(0, 1.4, g);
+      cyl(.04, 1.8, gold, 1.5, .9, 1, g);
+      ball(.4, white, 1.5, 1.95, 1, g);
+    },
+    g => { // البشرة
+      bed(g);
+      cyl(.04, 1.7, gold, -1.5, .85, .7, g);
+      add(new THREE.TorusGeometry(.28, .06, 10, 32), glow, -1.25, 1.75, .9, g).rotation.x = 1.2;
+      box(.7, .9, .5, white, 1.7, .45, .6, g);
+      for (let n = 0; n < 3; n++) cyl(.09, .22, gold, 1.5 + n * .2, 1.02, .6, g);
+    },
+    g => { // الأظافر
+      box(2, .1, .8, white, 0, .85, 1.1, g);
+      [-.9, .9].forEach(x => box(.08, .85, .7, gold, x, .42, 1.1, g));
+      box(.5, .22, .4, white, .4, 1.02, 1.1, g);
+      for (let n = 0; n < 7; n++) cyl(.05, .18, n % 2 ? pink : leather, -.8 + n * .13, .99, .9, g);
+      chair(0, 2, g);
+      chair(0, .35, g);
+    },
+    g => { mirrorUnit(g); chair(-.5, 1.4, g); plant(1.6, .7, g); },
+    g => { // المساج
+      bed(g);
+      plant(-1.8, .6, g);
+      for (let n = 0; n < 4; n++) {
+        cyl(.07, .25, white, 1.5, .75, .5 + n * .22, g);
+        ball(.04, glow, 1.5, .92, .5 + n * .22, g);
+      }
+      box(.5, .6, 1, black, 1.5, .3, .85, g);
+    }
+  ];
+  const loader = new THREE.TextureLoader();
+  const spots = equipment.map((build, k) => {
+    const side = k % 2 ? 1 : -1, z = -5 - k * 4, g = new THREE.Group();
+    g.position.set(side * 5.8, 0, z);
+    g.rotation.y = -side * Math.PI / 2;
+    W.add(g);
+    build(g);
+    text(CONFIG.rooms[k][0][0], 2.8, 0, 4.2, .15, g);
+    const art = new THREE.MeshBasicMaterial({ color: '#8a7048' });
+    loader.load(CONFIG.rooms[k][3], map => {
+      map.colorSpace = THREE.SRGBColorSpace;
+      art.map = map; art.color.set('#fff'); art.needsUpdate = true;
+    });
+    box(1.1, .8, .05, gold, 1.9, 2.8, .05, g);
+    add(new THREE.PlaneGeometry(1, .7), art, 1.9, 2.8, .09, g);
+    return { z: z + 3, a: side * 1.1 };
+  });
+  spots.unshift({ z: 2.5, a: 0 });
+
+  let lastX = null, held = 0, z = 12, a = 0, before = 0, visible = true;
+  canvas.onpointerdown = e => { lastX = e.clientX; canvas.setPointerCapture(e.pointerId); };
+  canvas.onpointermove = e => {
+    if (lastX === null) return;
+    yaw -= (e.clientX - lastX) * .008;
+    lastX = e.clientX;
+    held = 5;
+  };
+  canvas.onpointerup = canvas.onpointercancel = () => lastX = null;
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(canvas);
+
+  R.setAnimationLoop(now => {
+    const dt = Math.min((now - before) / 1000, .05);
+    before = now;
+    if (!visible) return;
+    held = Math.max(held - dt, 0);
+    if (!held && (since += dt) > 4.5) {
+      if (stop === spots.length - 1) { z = 12; a = 0; }
+      go((stop + 1) % spots.length);
+    }
+    const ease = 1 - Math.exp(-dt * 1.4);
+    z += (spots[stop].z - z) * ease;
+    a += (spots[stop].a + yaw - a) * Math.min(ease * 3, 1);
+    const open = Math.min(Math.max((9 - z) / 4, 0), 1) * 1.7;
+    doors[0].rotation.y = open;
+    doors[1].rotation.y = -open;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    R.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.fov = w < h ? 82 : 62;
     cam.updateProjectionMatrix();
-    art.rotation.set(my * .6, mx, 0);
-    core.rotation.y = t * .0005;
-    rings.forEach((ring, k) => ring.rotation.set(t * .0003 * (k + 1) + k, t * .00025 + k * 2, t * .0004));
-    r.render(world, cam);
+    cam.position.set(0, 2.1, z);
+    cam.lookAt(Math.sin(a), 1.95, z - Math.cos(a));
+    R.render(W, cam);
   });
-})().catch(() => $('#gem').hidden = true);
+})().catch(() => $('#c').hidden = true);
 </script>
 </body>
 </html>
